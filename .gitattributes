@@ -1,0 +1,2 @@
+# Prevent GitHub Linguist from mislabeling Power Query M (.m) as Wolfram Language
+*.m linguist-detectable=false
