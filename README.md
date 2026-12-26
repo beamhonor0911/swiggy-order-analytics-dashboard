@@ -2,8 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](scripts/)
-[![Interactive Dashboard](https://img.shields.io/badge/Dashboard-Interactive%20HTML-2DD4BF.svg)](index.html)
-[![Power BI Kit](https://img.shields.io/badge/Power%20BI-DAX%20%2B%20M%20%2B%20Theme-F59E0B.svg)](powerbi/build_guide.md)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-1BA672.svg)](https://beamhonor0911.github.io/swiggy-order-analytics-dashboard/)
+[![Power BI Kit](https://img.shields.io/badge/Power%20BI-DAX%20%2B%20M%20%2B%20Theme-FC8019.svg)](powerbi/build_guide.md)
 
 End-to-end food delivery analytics covering **24,000 FY2025 orders**, **180 restaurants**, **1,200 customers**, and **420 delivery partners** across **10 Indian cities**. Includes a zero-dependency interactive web dashboard, Python EDA notebook, PostgreSQL/ANSI SQL query suite, static executive & operations reports, and a complete Power BI kit (DAX, Power Query M, JSON theme, and Star Schema guide).
 
@@ -40,7 +40,9 @@ End-to-end food delivery analytics covering **24,000 FY2025 orders**, **180 rest
 
 ## Interactive Dashboard (`index.html`)
 
-Open [index.html](index.html) directly in any browser—**no server, build step, or external CDN required** (works offline and deploys cleanly on GitHub Pages).
+**Live link:** [beamhonor0911.github.io/swiggy-order-analytics-dashboard](https://beamhonor0911.github.io/swiggy-order-analytics-dashboard/)
+
+Also works offline by opening [index.html](index.html) directly in any browser—**no server, build step, or external CDN required**.
 
 - Client-side cross-filtering across all **24,000 orders**: **Status**, **Weekday/Weekend**, **City**, **Cuisine**, **Month**, and **Payment Method**
 - Toggle between **Revenue / Orders** on the monthly trend, **24h Curve / Meal Windows** on time-of-day demand, **Top Dishes / Top Restaurants**, and **Late Partners / Weekday Split / Payment Mix**
