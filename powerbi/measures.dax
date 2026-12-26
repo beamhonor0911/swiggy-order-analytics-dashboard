@@ -1,0 +1,88 @@
+// ============================================================================
+// Swiggy Order Analytics Dashboard — DAX Measures (FY2025)
+// Store in a dedicated `_Measures` table. Currency format: INR ("₹#,##0.00")
+// ============================================================================
+
+// --- Order Volume & Fulfillment ---------------------------------------------
+
+Total Orders =
+COUNTROWS ( Orders )
+
+Delivered Orders =
+CALCULATE ( [Total Orders], Orders[order_status] = "Delivered" )
+
+Cancelled Orders =
+CALCULATE ( [Total Orders], Orders[order_status] = "Cancelled" )
+
+Cancellation Rate % =
+DIVIDE ( [Cancelled Orders], [Total Orders], 0 )
+
+Fulfillment Rate % =
+DIVIDE ( [Delivered Orders], [Total Orders], 0 )
+
+Total Units Sold =
+SUM ( Orders[quantity] )
+
+// --- Revenue & Basket Metrics -----------------------------------------------
+
+Gross Order Value =
+SUM ( Orders[order_total_inr] )
+
+Net Revenue =
+CALCULATE ( [Gross Order Value], Orders[order_status] = "Delivered" )
+
+Total Discounts =
+CALCULATE ( SUM ( Orders[discount_inr] ), Orders[order_status] = "Delivered" )
+
+Avg Order Value =
+DIVIDE ( [Net Revenue], [Delivered Orders], 0 )
+
+// --- Calendar & Daily Intensity ---------------------------------------------
+
+Active Days =
+DISTINCTCOUNT ( Orders[OrderDate] )
+
+Avg Orders per Day =
+DIVIDE ( [Total Orders], [Active Days], 0 )
+
+Weekday Orders =
+CALCULATE ( [Total Orders], Orders[DayType] = "Weekday" )
+
+Weekend Orders =
+CALCULATE ( [Total Orders], Orders[DayType] = "Weekend" )
+
+// --- Delivery SLA & Quality -------------------------------------------------
+
+Late Orders =
+CALCULATE (
+    [Delivered Orders],
+    Orders[delay_min] > 0
+)
+
+On-Time Orders =
+CALCULATE (
+    [Delivered Orders],
+    Orders[delay_min] <= 0
+)
+
+On-Time SLA % =
+DIVIDE ( [On-Time Orders], [Delivered Orders], 0 )
+
+Late Delivery Rate % =
+DIVIDE ( [Late Orders], [Delivered Orders], 0 )
+
+Avg Delivery Time (Min) =
+AVERAGE ( Orders[actual_delivery_min] )
+
+Avg Delay (Min) =
+AVERAGE ( Orders[delay_min] )
+
+Avg Order Rating =
+AVERAGE ( Orders[order_rating] )
+
+Active Filter Summary =
+VAR SelectedCity = SELECTEDVALUE ( Restaurants[city], "All Cities" )
+VAR SelectedCuisine = SELECTEDVALUE ( Restaurants[cuisine], "All Cuisines" )
+VAR SelectedStatus = SELECTEDVALUE ( Orders[order_status], "All Statuses" )
+RETURN
+    SelectedCity & "  •  " & SelectedCuisine & "  •  " & SelectedStatus

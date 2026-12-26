@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy Order Analytics Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2430;
+      --border: #272b38;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --orange: #fc8019;
+      --orange-soft: #ffa14d;
+      --teal: #2dd4bf;
+      --blue: #60a5fa;
+      --amber: #f59e0b;
+      --red: #f87171;
+      --slate: #4a5268;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; min-height: 100vh; }
+    body { padding: 18px 22px 34px; line-height: 1.4; }
+    .container { max-width: 1440px; margin: 0 auto; }
+
+    .header {
+      background: linear-gradient(135deg, #181b25 0%, #141720 100%);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px; margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(145deg, #ff963c, var(--orange));
+      display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(252, 128, 25, 0.28); flex-shrink: 0;
+    }
+    .title { font-size: 1.28rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.80rem; color: var(--muted); margin-top: 2px; }
+    .header-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { font-size: 0.72rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); }
+    .pill.live { background: rgba(45, 212, 191, 0.12); border-color: rgba(45, 212, 191, 0.35); color: var(--teal); }
+    .pill.demo { background: rgba(252, 128, 25, 0.12); border-color: rgba(252, 128, 25, 0.35); color: var(--orange-soft); }
+
+    .filters {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .filter-group { display: flex; align-items: center; gap: 6px; }
+    .filter-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); }
+    .seg { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+    .seg button, .btn {
+      background: transparent; border: none; color: var(--muted); font-size: 0.75rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .seg button:hover { color: var(--text); background: var(--surface-2); }
+    .seg button.active { background: var(--orange); color: #fff; }
+    select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 0.77rem; font-family: inherit; cursor: pointer;
+    }
+    select:focus { outline: none; border-color: var(--orange); }
+    .spacer { flex: 1; }
+    .btn-reset { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 8px; }
+    .btn-reset:hover { border-color: var(--orange); color: var(--orange-soft); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 14px 12px; position: relative; overflow: hidden;
+    }
+    .kpi::before {
+      content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 2.5px;
+      background: var(--accent, var(--orange)); border-radius: 0 0 4px 4px;
+    }
+    .kpi-label { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); }
+    .kpi-val { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 3px; color: var(--accent, var(--text)); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.69rem; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 16px 14px; display: flex; flex-direction: column; min-height: 318px; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-title { font-size: 0.93rem; font-weight: 700; letter-spacing: -0.01em; }
+    .card-sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+    .chart-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-row { display: grid; grid-template-columns: var(--lbl-w, 128px) 1fr auto; align-items: center; gap: 9px; font-size: 0.74rem; }
+    .bar-row:hover .bar-fill { filter: brightness(1.14); }
+    .bar-name { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+    .bar-track { height: 14px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 5px; transition: width 0.25s ease; }
+    .bar-val { font-variant-numeric: tabular-nums; font-size: 0.71rem; color: var(--muted); min-width: 60px; text-align: left; }
+
+    .donut-layout { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .donut-legend { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 280px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 7px; }
+
+    .footer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 0.75rem; color: var(--muted);
+    }
+    .footer a { color: var(--orange-soft); text-decoration: none; font-weight: 600; margin-left: 14px; }
+    .footer a:hover { text-decoration: underline; }
+
+    #tooltip {
+      position: fixed; pointer-events: none; z-index: 9999;
+      background: rgba(15, 17, 23, 0.96); border: 1px solid #3c4254;
+      color: var(--text); padding: 9px 12px; border-radius: 9px;
+      font-size: 0.74rem; line-height: 1.45; max-width: 260px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48); opacity: 0; transition: opacity 0.1s ease;
+    }
+    #tooltip.show { opacity: 1; }
+    #tooltip .tt-title { font-weight: 700; color: var(--orange-soft); margin-bottom: 2px; }
+
+    @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid { grid-template-columns: 1fr; } body { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.2C7.8 2.2 4.5 5.4 4.5 9.5c0 4.6 5.2 10.2 7 12a.7.7 0 0 0 1 0c1.8-1.8 7-7.4 7-12 0-4.1-3.3-7.3-7.5-7.3Zm0 10.1a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title">Swiggy Order Analytics Dashboard</div>
+          <div class="subtitle">FY2025 &bull; 180 Restaurants &bull; 420 Delivery Partners &bull; 10 Indian Cities &bull; Currency: INR (&#8377;)</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span id="activeCountPill" class="pill live">24,000 orders</span>
+        <span class="pill demo">SYNTHETIC DEMO DATA</span>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Dashboard filters">
+      <div class="filter-group">
+        <span class="filter-label">Status</span>
+        <div class="seg" id="statusSeg">
+          <button data-val="all" class="active">All</button>
+          <button data-val="0">Delivered</button>
+          <button data-val="1">Cancelled</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Day</span>
+        <div class="seg" id="daySeg">
+          <button data-val="all" class="active">All</button>
+          <button data-val="weekday">Weekday</button>
+          <button data-val="weekend">Weekend</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">City</span>
+        <select id="citySelect"><option value="all">All 10 Cities</option></select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Cuisine</span>
+        <select id="cuisineSelect"><option value="all">All Cuisines</option></select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Month</span>
+        <select id="monthSelect"><option value="all">Full Year 2025</option></select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Payment</span>
+        <select id="paySelect"><option value="all">All Methods</option></select>
+      </div>
+      <div class="spacer"></div>
+      <button id="resetBtn" class="btn btn-reset">Reset Filters</button>
+    </section>
+
+    <section class="kpi-grid" aria-label="KPI summary">
+      <div class="kpi" style="--accent: var(--orange)">
+        <div class="kpi-label">Net Revenue (Delivered)</div>
+        <div class="kpi-val" id="kpiNetRev">—</div>
+        <div class="kpi-sub" id="kpiNetSub">—</div>
+      </div>
+      <div class="kpi" style="--accent: var(--text)">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-val" id="kpiOrders">—</div>
+        <div class="kpi-sub" id="kpiOrdersSub">—</div>
+      </div>
+      <div class="kpi" style="--accent: var(--teal)">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-val" id="kpiAov">—</div>
+        <div class="kpi-sub" id="kpiAovSub">—</div>
+      </div>
+      <div class="kpi" style="--accent: var(--red)">
+        <div class="kpi-label">Cancellation Rate</div>
+        <div class="kpi-val" id="kpiCancel">—</div>
+        <div class="kpi-sub" id="kpiCancelSub">—</div>
+      </div>
+      <div class="kpi" style="--accent: var(--blue)">
+        <div class="kpi-label">On-Time SLA (&le;ETA)</div>
+        <div class="kpi-val" id="kpiSla">—</div>
+        <div class="kpi-sub" id="kpiSlaSub">—</div>
+      </div>
+      <div class="kpi" style="--accent: var(--amber)">
+        <div class="kpi-label">Avg Order Rating</div>
+        <div class="kpi-val" id="kpiRating">—</div>
+        <div class="kpi-sub" id="kpiRatingSub">—</div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Interactive charts">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Monthly Trend (2025)</div>
+            <div class="card-sub" id="monthSub">Net revenue (INR Lakhs) across Jan–Dec</div>
+          </div>
+          <div class="seg" id="monthModeSeg">
+            <button data-val="rev" class="active">Revenue</button>
+            <button data-val="orders">Orders</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="monthlyChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Time of Day Demand</div>
+            <div class="card-sub" id="todSub">24-hour curve showing lunch &amp; dinner peaks</div>
+          </div>
+          <div class="seg" id="todModeSeg">
+            <button data-val="hourly" class="active">24h</button>
+            <button data-val="windows">Windows</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="todChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Net Revenue by Cuisine</div>
+            <div class="card-sub">Delivered orders across 6 categories</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><div class="bar-list" id="cuisineChart" style="--lbl-w: 118px"></div></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Orders by City</div>
+            <div class="card-sub">All 10 cities (customer, restaurant &amp; partner aligned)</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><div class="bar-list" id="cityChart" style="--lbl-w: 96px"></div></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="rightMidTitle">Top 8 Dishes</div>
+            <div class="card-sub" id="rightMidSub">By order count across menu</div>
+          </div>
+          <div class="seg" id="dishModeSeg">
+            <button data-val="dishes" class="active">Dishes</button>
+            <button data-val="rests">Restaurants</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><div class="bar-list" id="dishChart" style="--lbl-w: 144px"></div></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Delivery &amp; Mix</div>
+            <div class="card-sub" id="opsSub">Top late delivery partners (&gt;ETA count)</div>
+          </div>
+          <div class="seg" id="opsModeSeg">
+            <button data-val="partners" class="active">Partners</button>
+            <button data-val="daytype">Wknd</button>
+            <button data-val="payment">Pay</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="opsChart"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div>Offline-ready client-side dashboard &bull; Synthetic FY2025 demo dataset generated via <code>scripts/generate_data.py</code></div>
+      <div>
+        <a href="notebooks/swiggy_eda.ipynb">EDA Notebook</a>
+        <a href="sql/analysis_queries.sql">SQL Queries</a>
+        <a href="powerbi/build_guide.md">Power BI Kit</a>
+        <a href="docs/data_dictionary.md">Data Dictionary</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="tooltip" role="tooltip"></div>
+
+  <script src="assets/dashboard_data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.ORDER_DATA;
+      if (!DATA) {
+        document.body.innerHTML = "<p style='padding:40px;color:#f87171'>Missing assets/dashboard_data.js — run python scripts/generate_data.py first.</p>";
+        return;
+      }
+      const { meta, rows } = DATA;
+      const tt = document.getElementById("tooltip");
+      const state = {
+        status: "all", day: "all", city: "all", cuisine: "all", month: "all", pay: "all",
+        monthMode: "rev", todMode: "hourly", dishMode: "dishes", opsMode: "partners"
+      };
+
+      function fillSelect(id, list, offset = 0) {
+        const sel = document.getElementById(id);
+        list.forEach((item, i) => {
+          const o = document.createElement("option");
+          o.value = String(i + offset);
+          o.textContent = item;
+          sel.appendChild(o);
+        });
+      }
+      fillSelect("citySelect", meta.cities);
+      fillSelect("cuisineSelect", meta.cuisines);
+      fillSelect("monthSelect", meta.months.map(m => `${m} 2025`), 1);
+      fillSelect("paySelect", meta.payments);
+
+      const fmtInt = n => Math.round(n).toLocaleString("en-IN");
+      const fmtM = v => `₹${(v / 1e6).toFixed(2)}M`;
+      const fmtL = v => `₹${(v / 1e5).toFixed(1)}L`;
+
+      function showTT(e, title, lines) {
+        tt.innerHTML = `<div class="tt-title">${title}</div>${lines.join("<br>")}`;
+        tt.classList.add("show");
+        tt.style.left = Math.min(window.innerWidth - 270, e.clientX + 14) + "px";
+        tt.style.top = Math.max(10, e.clientY - 12) + "px";
+      }
+      function hideTT() { tt.classList.remove("show"); }
+
+      function bindSeg(id, key) {
+        const el = document.getElementById(id);
+        el.addEventListener("click", e => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          state[key] = btn.dataset.val;
+          el.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+          render();
+        });
+      }
+      bindSeg("statusSeg", "status");
+      bindSeg("daySeg", "day");
+      bindSeg("monthModeSeg", "monthMode");
+      bindSeg("todModeSeg", "todMode");
+      bindSeg("dishModeSeg", "dishMode");
+      bindSeg("opsModeSeg", "opsMode");
+
+      ["citySelect", "cuisineSelect", "monthSelect", "paySelect"].forEach(id => {
+        const key = id.replace("Select", "");
+        document.getElementById(id).addEventListener("change", e => { state[key] = e.target.value; render(); });
+      });
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        Object.assign(state, { status: "all", day: "all", city: "all", cuisine: "all", month: "all", pay: "all" });
+        ["citySelect", "cuisineSelect", "monthSelect", "paySelect"].forEach(id => document.getElementById(id).value = "all");
+        document.querySelectorAll("#statusSeg button, #daySeg button").forEach(b => b.classList.toggle("active", b.dataset.val === "all"));
+        render();
+      });
+
+      function renderBars(el, items, maxVal, fmtFn, colorFn) {
+        el.innerHTML = "";
+        const denom = Math.max(1, maxVal);
+        items.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "bar-row";
+          const pct = Math.max(2, (it.val / denom) * 100);
+          row.innerHTML = `<div class="bar-name" title="${it.label}">${it.label}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colorFn(it, idx)}"></div></div>
+            <div class="bar-val">${fmtFn(it)}</div>`;
+          row.addEventListener("mousemove", e => showTT(e, it.ttTitle || it.label, it.ttLines));
+          row.addEventListener("mouseleave", hideTT);
+          el.appendChild(row);
+        });
+      }
+
+      function render() {
+        // Row: [0:is_canc, 1:rest_idx, 2:city_idx, 3:cuisine_idx, 4:dish_idx, 5:part_idx, 6:pay_idx,
+        //       7:month, 8:hour, 9:dow, 10:qty, 11:total_inr, 12:delay_min|null, 13:rating|null]
+        let total = 0, deliv = 0, canc = 0, net = 0, gross = 0;
+        let onTime = 0, sumDelay = 0, sumRating = 0, cntRating = 0, wd = 0, we = 0;
+
+        const mRev = new Float64Array(12), mOrd = new Int32Array(12);
+        const hOrd = new Int32Array(24);
+        const cuiRev = new Float64Array(meta.cuisines.length), cuiOrd = new Int32Array(meta.cuisines.length);
+        const cityOrd = new Int32Array(meta.cities.length), cityRev = new Float64Array(meta.cities.length);
+        const dishOrd = new Int32Array(meta.dishes.length), dishQty = new Int32Array(meta.dishes.length), dishRev = new Float64Array(meta.dishes.length);
+        const restRev = new Float64Array(meta.restaurants.length), restOrd = new Int32Array(meta.restaurants.length);
+        const pTotal = new Int32Array(meta.partners.length), pLate = new Int32Array(meta.partners.length), pDelaySum = new Float64Array(meta.partners.length);
+        const payOrd = new Int32Array(meta.payments.length), payRev = new Float64Array(meta.payments.length);
+
+        const sF = state.status === "all" ? -1 : Number(state.status);
+        const cF = state.city === "all" ? -1 : Number(state.city);
+        const cuF = state.cuisine === "all" ? -1 : Number(state.cuisine);
+        const mF = state.month === "all" ? -1 : Number(state.month);
+        const pF = state.pay === "all" ? -1 : Number(state.pay);
+
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          if (sF !== -1 && r[0] !== sF) continue;
+          if (state.day === "weekday" && r[9] >= 5) continue;
+          if (state.day === "weekend" && r[9] < 5) continue;
+          if (cF !== -1 && r[2] !== cF) continue;
+          if (cuF !== -1 && r[3] !== cuF) continue;
+          if (mF !== -1 && r[7] !== mF) continue;
+          if (pF !== -1 && r[6] !== pF) continue;
+
+          const isC = r[0] === 1;
+          const val = r[11];
+          const nVal = isC ? 0 : val;
+          total++; gross += val;
+          if (isC) { canc++; } else {
+            deliv++; net += val;
+            if (r[12] !== null) { if (r[12] <= 0) onTime++; sumDelay += r[12]; }
+            if (r[13] !== null) { sumRating += r[13]; cntRating++; }
+          }
+          if (r[9] >= 5) we++; else wd++;
+
+          mRev[r[7] - 1] += nVal; mOrd[r[7] - 1]++;
+          hOrd[r[8]]++;
+          cuiRev[r[3]] += nVal; cuiOrd[r[3]]++;
+          cityOrd[r[2]]++; cityRev[r[2]] += nVal;
+          dishOrd[r[4]]++; dishQty[r[4]] += r[10]; dishRev[r[4]] += nVal;
+          restRev[r[1]] += nVal; restOrd[r[1]]++;
+          payOrd[r[6]]++; payRev[r[6]] += nVal;
+          if (!isC && r[12] !== null) {
+            pTotal[r[5]]++;
+            if (r[12] > 0) pLate[r[5]]++;
+            pDelaySum[r[5]] += r[12];
+          }
+        }
+
+        document.getElementById("activeCountPill").textContent = `${fmtInt(total)} orders`;
+        document.getElementById("kpiNetRev").textContent = fmtM(net);
+        document.getElementById("kpiNetSub").textContent = `Gross ${fmtM(gross)} (incl. cancelled)`;
+        document.getElementById("kpiOrders").textContent = fmtInt(total);
+        document.getElementById("kpiOrdersSub").textContent = `${fmtInt(deliv)} delivered (${total ? (deliv / total * 100).toFixed(1) : 0}%)`;
+        document.getElementById("kpiAov").textContent = deliv ? `₹${Math.round(net / deliv)}` : "—";
+        document.getElementById("kpiAovSub").textContent = "Avg delivered basket total";
+        document.getElementById("kpiCancel").textContent = total ? `${(canc / total * 100).toFixed(2)}%` : "—";
+        document.getElementById("kpiCancelSub").textContent = `${fmtInt(canc)} cancelled orders`;
+        document.getElementById("kpiSla").textContent = deliv ? `${(onTime / deliv * 100).toFixed(1)}%` : "—";
+        document.getElementById("kpiSlaSub").textContent = deliv ? `Avg delay ${sumDelay / deliv >= 0 ? "+" : ""}${(sumDelay / deliv).toFixed(1)} min` : "—";
+        document.getElementById("kpiRating").textContent = cntRating ? `${(sumRating / cntRating).toFixed(2)} ★` : "—";
+        document.getElementById("kpiRatingSub").textContent = `${fmtInt(cntRating)} customer ratings`;
+
+        // 1. Monthly Trend
+        const mArr = state.monthMode === "rev" ? mRev : mOrd;
+        document.getElementById("monthSub").textContent = state.monthMode === "rev" ? "Net revenue (INR Lakhs) across Jan–Dec" : "Order count across Jan–Dec";
+        const maxM = Math.max(1, ...mArr);
+        const svgW = 390, svgH = 215, padL = 24, padR = 10, padT = 22, padB = 30;
+        const pW = svgW - padL - padR, pH = svgH - padT - padB, stepM = pW / 11;
+        const ptsM = Array.from(mArr, (v, i) => `${padL + i * stepM},${padT + pH - (v / (maxM * 1.15)) * pH}`).join(" ");
+        const areaM = `${padL},${padT + pH} ${ptsM} ${padL + 11 * stepM},${padT + pH}`;
+        let mTicks = "", mDots = "";
+        for (let i = 0; i < 12; i++) {
+          const cx = padL + i * stepM, cy = padT + pH - (mArr[i] / (maxM * 1.15)) * pH;
+          mDots += `<circle class="m-dot" data-i="${i}" cx="${cx}" cy="${cy}" r="3.6" fill="#FC8019" style="cursor:pointer"/>`;
+          if (i % 2 === 0 || i === 11) mTicks += `<text x="${cx}" y="${svgH - 10}" text-anchor="middle" fill="#6B7280" font-size="8.8">${meta.months[i]}</text>`;
+        }
+        const mEl = document.getElementById("monthlyChart");
+        mEl.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}"><polygon points="${areaM}" fill="rgba(252,128,25,0.14)"/><polyline fill="none" stroke="#FC8019" stroke-width="2.2" points="${ptsM}"/>${mDots}${mTicks}</svg>`;
+        mEl.querySelectorAll(".m-dot").forEach(c => {
+          const i = Number(c.dataset.i);
+          c.addEventListener("mousemove", e => showTT(e, `${meta.months[i]} 2025`, [`Net Revenue: <b>${fmtL(mRev[i])}</b>`, `Orders: <b>${fmtInt(mOrd[i])}</b>`]));
+          c.addEventListener("mouseleave", hideTT);
+        });
+
+        // 2. Time of Day
+        const todEl = document.getElementById("todChart");
+        if (state.todMode === "hourly") {
+          document.getElementById("todSub").textContent = "24-hour curve showing lunch & dinner peaks";
+          const maxH = Math.max(1, ...hOrd);
+          const stepH = pW / 23;
+          const ptsH = Array.from(hOrd, (v, i) => `${padL + i * stepH},${padT + pH - (v / (maxH * 1.15)) * pH}`).join(" ");
+          const areaH = `${padL},${padT + pH} ${ptsH} ${padL + 23 * stepH},${padT + pH}`;
+          let hTicks = "", hDots = "";
+          for (let h = 0; h < 24; h++) {
+            const cx = padL + h * stepH, cy = padT + pH - (hOrd[h] / (maxH * 1.15)) * pH;
+            hDots += `<circle class="h-dot" data-h="${h}" cx="${cx}" cy="${cy}" r="3.1" fill="#2DD4BF" style="cursor:pointer"/>`;
+            if (h % 4 === 0) hTicks += `<text x="${cx}" y="${svgH - 10}" text-anchor="middle" fill="#6B7280" font-size="8.8">${String(h).padStart(2, "0")}h</text>`;
+          }
+          todEl.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}"><polygon points="${areaH}" fill="rgba(45,212,191,0.14)"/><polyline fill="none" stroke="#2DD4BF" stroke-width="2.1" points="${ptsH}"/>${hDots}${hTicks}</svg>`;
+          todEl.querySelectorAll(".h-dot").forEach(c => {
+            const h = Number(c.dataset.h);
+            c.addEventListener("mousemove", e => showTT(e, `${String(h).padStart(2, "0")}:00–${String(h).padStart(2, "0")}:59`, [`Orders: <b>${fmtInt(hOrd[h])}</b>`, `Share: <b>${total ? (hOrd[h] / total * 100).toFixed(1) : 0}%</b>`]));
+            c.addEventListener("mouseleave", hideTT);
+          });
+        } else {
+          document.getElementById("todSub").textContent = "Meal windows (adjusted orders/hr in tooltip)";
+          const wds = [
+            { name: "Morning", rng: "06–11h", hrs: [6,7,8,9,10,11] },
+            { name: "Afternoon", rng: "12–16h", hrs: [12,13,14,15,16] },
+            { name: "Evening", rng: "17–21h", hrs: [17,18,19,20,21] },
+            { name: "Late Night", rng: "22–05h", hrs: [22,23,0,1,2,3,4,5] },
+          ].map(w => ({ ...w, cnt: w.hrs.reduce((s, h) => s + hOrd[h], 0) }));
+          const maxB = Math.max(1, ...wds.map(w => w.cnt)), colW = 54, gap = 26, sx = (svgW - (4 * colW + 3 * gap)) / 2;
+          let svg = "";
+          wds.forEach((w, i) => {
+            const bh = (w.cnt / maxB) * (svgH - 74), x = sx + i * (colW + gap), y = svgH - 42 - bh;
+            svg += `<g class="w-bar" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${colW}" height="${Math.max(2, bh)}" rx="6" fill="${i === 2 ? "#FC8019" : "#2DD4BF"}"/>
+              <text x="${x + colW / 2}" y="${y - 6}" text-anchor="middle" fill="#F3F4F6" font-size="10.5" font-weight="700">${fmtInt(w.cnt)}</text>
+              <text x="${x + colW / 2}" y="${svgH - 22}" text-anchor="middle" fill="#F3F4F6" font-size="9.8" font-weight="600">${w.name}</text>
+              <text x="${x + colW / 2}" y="${svgH - 9}" text-anchor="middle" fill="#6B7280" font-size="8.4">${w.rng}</text></g>`;
+          });
+          todEl.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}">${svg}</svg>`;
+          todEl.querySelectorAll(".w-bar").forEach(g => {
+            const w = wds[Number(g.dataset.i)];
+            g.addEventListener("mousemove", e => showTT(e, `${w.name} (${w.rng})`, [`Orders: <b>${fmtInt(w.cnt)}</b>`, `Avg/Hour: <b>${(w.cnt / w.hrs.length).toFixed(1)}</b>`]));
+            g.addEventListener("mouseleave", hideTT);
+          });
+        }
+
+        // 3. Cuisine
+        const cItems = meta.cuisines.map((c, i) => ({
+          label: c, val: cuiRev[i],
+          ttLines: [`Net Revenue: <b>${fmtM(cuiRev[i])}</b>`, `Orders: <b>${fmtInt(cuiOrd[i])}</b>`],
+        })).sort((a, b) => b.val - a.val);
+        renderBars(document.getElementById("cuisineChart"), cItems, cItems[0].val, it => fmtM(it.val), (_, i) => i === 0 ? "#FC8019" : (i < 3 ? "#FFA14D" : "#4A5268"));
+
+        // 4. Cities
+        const cityItems = meta.cities.map((c, i) => ({
+          label: c, val: cityOrd[i],
+          ttLines: [`Orders: <b>${fmtInt(cityOrd[i])}</b>`, `Net Revenue: <b>${fmtM(cityRev[i])}</b>`],
+        })).sort((a, b) => b.val - a.val);
+        renderBars(document.getElementById("cityChart"), cityItems, cityItems[0].val, it => fmtInt(it.val), (_, i) => i === 0 ? "#FC8019" : (i < 3 ? "#FFA14D" : "#4A5268"));
+
+        // 5. Dishes / Top Restaurants
+        const dEl = document.getElementById("dishChart");
+        if (state.dishMode === "dishes") {
+          document.getElementById("rightMidTitle").textContent = "Top 8 Dishes";
+          document.getElementById("rightMidSub").textContent = "By order count across 20 menu items";
+          const items = meta.dishes.map((d, i) => ({
+            label: d, val: dishOrd[i],
+            ttLines: [`Orders: <b>${fmtInt(dishOrd[i])}</b>`, `Units: <b>${fmtInt(dishQty[i])}</b>`, `Net Rev: <b>${fmtL(dishRev[i])}</b>`],
+          })).sort((a, b) => b.val - a.val).slice(0, 8);
+          renderBars(dEl, items, items[0].val, it => fmtInt(it.val), (_, i) => i < 3 ? "#2DD4BF" : "#4A5268");
+        } else {
+          document.getElementById("rightMidTitle").textContent = "Top 8 Restaurants";
+          document.getElementById("rightMidSub").textContent = "By delivered net revenue (INR)";
+          const items = meta.restaurants.map((r, i) => ({
+            label: r[1], val: restRev[i],
+            ttLines: [`City: <b>${meta.cities[r[3]]}</b>`, `Cuisine: <b>${meta.cuisines[r[2]]}</b>`, `Rating: <b>${r[4]}★</b>`, `Orders: <b>${fmtInt(restOrd[i])}</b>`, `Net Rev: <b>${fmtL(restRev[i])}</b>`],
+          })).sort((a, b) => b.val - a.val).slice(0, 8);
+          renderBars(dEl, items, items[0].val, it => fmtL(it.val), (_, i) => i < 3 ? "#FC8019" : "#4A5268");
+        }
+
+        // 6. Ops / Day Type / Payment
+        const oEl = document.getElementById("opsChart");
+        if (state.opsMode === "partners") {
+          document.getElementById("opsSub").textContent = "Top 8 delivery partners by late orders (>ETA)";
+          oEl.innerHTML = `<div class="bar-list" id="partnerInner" style="--lbl-w: 132px"></div>`;
+          const items = [];
+          for (let i = 0; i < meta.partners.length; i++) {
+            if (!pTotal[i]) continue;
+            items.push({
+              label: meta.partners[i][1], val: pLate[i], avg: pDelaySum[i] / pTotal[i], tot: pTotal[i],
+              ttTitle: `${meta.partners[i][1]} (${meta.partners[i][0]})`,
+              ttLines: [`City: <b>${meta.cities[meta.partners[i][2]]}</b>`, `Vehicle: <b>${meta.partners[i][3]}</b>`, `Late: <b>${pLate[i]} / ${pTotal[i]}</b> (${(pLate[i] / pTotal[i] * 100).toFixed(1)}%)`, `Avg Delay: <b>${(pDelaySum[i] / pTotal[i]).toFixed(1)} min</b>`],
+            });
+          }
+          items.sort((a, b) => b.val - a.val || b.avg - a.avg);
+          renderBars(document.getElementById("partnerInner"), items.slice(0, 8), Math.max(1, items[0]?.val || 1), it => `${it.val}/${it.tot}`, (_, i) => i < 3 ? "#F87171" : "#FFA14D");
+        } else if (state.opsMode === "daytype") {
+          document.getElementById("opsSub").textContent = "Weekday vs. Weekend order split";
+          const r = 60, circ = 2 * Math.PI * r, wdP = total ? wd / total : 0, weP = total ? we / total : 0;
+          oEl.innerHTML = `<div class="donut-layout">
+            <svg viewBox="0 0 170 170" style="max-width:172px">
+              <circle cx="85" cy="85" r="${r}" fill="none" stroke="#272b38" stroke-width="22"/>
+              <circle cx="85" cy="85" r="${r}" fill="none" stroke="#FC8019" stroke-width="22" stroke-dasharray="${wdP * circ} ${circ}" transform="rotate(-90 85 85)"/>
+              <circle cx="85" cy="85" r="${r}" fill="none" stroke="#2DD4BF" stroke-width="22" stroke-dasharray="${weP * circ} ${circ}" stroke-dashoffset="${-wdP * circ}" transform="rotate(-90 85 85)"/>
+              <text x="85" y="83" text-anchor="middle" fill="#F3F4F6" font-size="19" font-weight="800">${fmtInt(total)}</text>
+              <text x="85" y="100" text-anchor="middle" fill="#9CA3AF" font-size="8" font-weight="700">ORDERS</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><span><span class="legend-dot" style="background:#FC8019"></span>Weekday</span><b>${fmtInt(wd)} (${(wdP * 100).toFixed(1)}%)</b></div>
+              <div class="legend-item"><span><span class="legend-dot" style="background:#2DD4BF"></span>Weekend</span><b>${fmtInt(we)} (${(weP * 100).toFixed(1)}%)</b></div>
+            </div></div>`;
+        } else {
+          document.getElementById("opsSub").textContent = "Payment method share by order count";
+          oEl.innerHTML = `<div class="bar-list" id="payInner" style="--lbl-w: 76px"></div>`;
+          const items = meta.payments.map((p, i) => ({
+            label: p, val: payOrd[i],
+            ttLines: [`Orders: <b>${fmtInt(payOrd[i])}</b> (${total ? (payOrd[i] / total * 100).toFixed(1) : 0}%)`, `Net Rev: <b>${fmtM(payRev[i])}</b>`],
+          })).sort((a, b) => b.val - a.val);
+          renderBars(document.getElementById("payInner"), items, Math.max(1, items[0].val), it => `${total ? (it.val / total * 100).toFixed(1) : 0}%`, (_, i) => i === 0 ? "#60A5FA" : "#4A5268");
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

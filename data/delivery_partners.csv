@@ -1,0 +1,421 @@
+partner_id,partner_name,city,vehicle_type,experience_months,join_date
+DP-001,Rohan Shetty,Ahmedabad,EV Scooter,52,2020-09-24
+DP-002,Aarav Patel,Mumbai,Scooter,23,2023-02-11
+DP-003,Pallavi Sen,Delhi,Scooter,35,2022-02-16
+DP-004,Rajesh Pandey,Bengaluru,Bike,32,2022-05-17
+DP-005,Rohan Deshmukh,Delhi,Bike,45,2021-04-22
+DP-006,Pooja Iyer,Bengaluru,Bike,13,2023-12-08
+DP-007,Ananya Sen,Bengaluru,Bike,42,2021-07-21
+DP-008,Vikram Hegde,Bengaluru,EV Scooter,8,2024-05-06
+DP-009,Yash Iyer,Ahmedabad,Scooter,8,2024-05-06
+DP-010,Yash Subramanian,Delhi,Scooter,42,2021-07-21
+DP-011,Manish Pandey,Pune,Bike,47,2021-02-21
+DP-012,Pranav Patel,Pune,Bike,10,2024-03-07
+DP-013,Aditi Rao,Delhi,EV Scooter,45,2021-04-22
+DP-014,Tushar Pillai,Bengaluru,Bike,45,2021-04-22
+DP-015,Deepak Das,Chandigarh,Scooter,15,2023-10-09
+DP-016,Pooja Choudhary,Ahmedabad,Scooter,4,2024-09-03
+DP-017,Mansi Subramanian,Kolkata,Bike,22,2023-03-13
+DP-018,Harsh Das,Chennai,EV Scooter,7,2024-06-05
+DP-019,Surya Pandey,Hyderabad,EV Scooter,43,2021-06-21
+DP-020,Siddharth Kapoor,Bengaluru,Bike,6,2024-07-05
+DP-021,Pooja Iyer,Jaipur,Scooter,51,2020-10-24
+DP-022,Manish Shetty,Delhi,Scooter,25,2022-12-13
+DP-023,Pooja Patel,Bengaluru,Bike,39,2021-10-19
+DP-024,Pranav Menon,Ahmedabad,EV Scooter,5,2024-08-04
+DP-025,Rohan Verma,Pune,Scooter,39,2021-10-19
+DP-026,Kavya Shetty,Chennai,Bike,25,2022-12-13
+DP-027,Pranav Verma,Chennai,Bike,29,2022-08-15
+DP-028,Manish Banerjee,Delhi,Bike,43,2021-06-21
+DP-029,Pranav Kulkarni,Hyderabad,Bike,8,2024-05-06
+DP-030,Komal Shetty,Jaipur,EV Scooter,47,2021-02-21
+DP-031,Aditya Rao,Delhi,EV Scooter,37,2021-12-18
+DP-032,Nikhil Kulkarni,Jaipur,EV Scooter,23,2023-02-11
+DP-033,Harsh Banerjee,Bengaluru,Bike,33,2022-04-17
+DP-034,Sonia Shetty,Mumbai,Bike,43,2021-06-21
+DP-035,Tanvi Menon,Ahmedabad,Scooter,33,2022-04-17
+DP-036,Gaurav Kulkarni,Bengaluru,Bike,18,2023-07-11
+DP-037,Ananya Bhat,Bengaluru,EV Scooter,17,2023-08-10
+DP-038,Priya Rao,Delhi,EV Scooter,46,2021-03-23
+DP-039,Swati Deshmukh,Mumbai,EV Scooter,26,2022-11-13
+DP-040,Nandini Singh,Bengaluru,Bike,36,2022-01-17
+DP-041,Rhea Kulkarni,Pune,EV Scooter,17,2023-08-10
+DP-042,Dev Sen,Hyderabad,EV Scooter,17,2023-08-10
+DP-043,Nandini Deshmukh,Hyderabad,Scooter,33,2022-04-17
+DP-044,Manish Das,Jaipur,Scooter,50,2020-11-23
+DP-045,Mansi Nair,Delhi,Bike,36,2022-01-17
+DP-046,Gaurav Rao,Kolkata,Bike,19,2023-06-11
+DP-047,Swati Deshmukh,Hyderabad,Scooter,32,2022-05-17
+DP-048,Mansi Mishra,Chennai,EV Scooter,12,2024-01-07
+DP-049,Siddharth Das,Pune,EV Scooter,20,2023-05-12
+DP-050,Kavya Shah,Bengaluru,Bike,3,2024-10-03
+DP-051,Priya Sharma,Hyderabad,Scooter,40,2021-09-19
+DP-052,Ananya Gupta,Mumbai,Bike,32,2022-05-17
+DP-053,Pooja Mehta,Delhi,Scooter,53,2020-08-25
+DP-054,Dev Joshi,Delhi,Bike,26,2022-11-13
+DP-055,Aditya Verma,Jaipur,EV Scooter,5,2024-08-04
+DP-056,Deepak Banerjee,Mumbai,Scooter,52,2020-09-24
+DP-057,Sandeep Deshmukh,Hyderabad,Bike,24,2023-01-12
+DP-058,Shreya Chatterjee,Pune,Scooter,43,2021-06-21
+DP-059,Ritika Kapoor,Chennai,Bike,43,2021-06-21
+DP-060,Yash Subramanian,Pune,Scooter,40,2021-09-19
+DP-061,Aarav Das,Bengaluru,Scooter,45,2021-04-22
+DP-062,Priya Joshi,Bengaluru,Scooter,17,2023-08-10
+DP-063,Vivek Kulkarni,Delhi,EV Scooter,51,2020-10-24
+DP-064,Swati Bhat,Hyderabad,Bike,14,2023-11-08
+DP-065,Manish Gupta,Hyderabad,Scooter,10,2024-03-07
+DP-066,Bhavna Bhat,Delhi,Bike,27,2022-10-14
+DP-067,Pallavi Singh,Delhi,EV Scooter,9,2024-04-06
+DP-068,Rhea Malhotra,Delhi,Bike,4,2024-09-03
+DP-069,Pranav Menon,Pune,Scooter,24,2023-01-12
+DP-070,Sandeep Shetty,Hyderabad,Bike,37,2021-12-18
+DP-071,Sonia Iyer,Ahmedabad,Scooter,46,2021-03-23
+DP-072,Surya Agarwal,Mumbai,Bike,40,2021-09-19
+DP-073,Ishita Gupta,Delhi,Bike,11,2024-02-06
+DP-074,Pranav Malhotra,Ahmedabad,Bike,27,2022-10-14
+DP-075,Shreya Shah,Pune,Bike,31,2022-06-16
+DP-076,Shreya Sharma,Hyderabad,Scooter,40,2021-09-19
+DP-077,Divya Choudhary,Mumbai,Scooter,17,2023-08-10
+DP-078,Mansi Mishra,Delhi,Bike,7,2024-06-05
+DP-079,Tushar Chatterjee,Jaipur,Scooter,7,2024-06-05
+DP-080,Aishwarya Nair,Delhi,Scooter,25,2022-12-13
+DP-081,Varun Verma,Bengaluru,Scooter,52,2020-09-24
+DP-082,Harsh Verma,Delhi,Bike,37,2021-12-18
+DP-083,Nandini Menon,Mumbai,Bike,22,2023-03-13
+DP-084,Vivek Singh,Mumbai,Scooter,50,2020-11-23
+DP-085,Sonia Bhat,Chennai,EV Scooter,23,2023-02-11
+DP-086,Aditya Iyer,Bengaluru,EV Scooter,44,2021-05-22
+DP-087,Priya Iyer,Pune,Bike,16,2023-09-09
+DP-088,Vikram Pandey,Pune,Scooter,26,2022-11-13
+DP-089,Swati Shetty,Kolkata,Scooter,34,2022-03-18
+DP-090,Pooja Pandey,Pune,Bike,11,2024-02-06
+DP-091,Rahul Nair,Kolkata,Bike,42,2021-07-21
+DP-092,Ishita Menon,Pune,Bike,43,2021-06-21
+DP-093,Swati Sen,Mumbai,Scooter,39,2021-10-19
+DP-094,Nandini Hegde,Hyderabad,Scooter,8,2024-05-06
+DP-095,Priya Sharma,Chandigarh,Bike,12,2024-01-07
+DP-096,Siddharth Reddy,Chennai,Scooter,50,2020-11-23
+DP-097,Ritika Patel,Hyderabad,Bike,40,2021-09-19
+DP-098,Nikhil Deshmukh,Hyderabad,Bike,49,2020-12-23
+DP-099,Aarav Gupta,Delhi,Bike,33,2022-04-17
+DP-100,Divya Bhat,Delhi,Bike,7,2024-06-05
+DP-101,Pranav Deshmukh,Ahmedabad,Bike,50,2020-11-23
+DP-102,Rajesh Hegde,Hyderabad,Bike,46,2021-03-23
+DP-103,Harsh Sharma,Delhi,Bike,52,2020-09-24
+DP-104,Yash Verma,Mumbai,Bike,52,2020-09-24
+DP-105,Karthik Sen,Chennai,Bike,7,2024-06-05
+DP-106,Yash Shetty,Delhi,EV Scooter,10,2024-03-07
+DP-107,Siddharth Pandey,Mumbai,Scooter,27,2022-10-14
+DP-108,Pranav Bhat,Bengaluru,Bike,34,2022-03-18
+DP-109,Vikram Pandey,Mumbai,EV Scooter,50,2020-11-23
+DP-110,Sonia Patel,Delhi,Bike,3,2024-10-03
+DP-111,Rhea Chatterjee,Chandigarh,Bike,39,2021-10-19
+DP-112,Manish Subramanian,Bengaluru,Bike,26,2022-11-13
+DP-113,Gaurav Shetty,Bengaluru,Scooter,20,2023-05-12
+DP-114,Neha Chatterjee,Bengaluru,Bike,47,2021-02-21
+DP-115,Varun Reddy,Delhi,Bike,22,2023-03-13
+DP-116,Sandeep Shah,Hyderabad,EV Scooter,17,2023-08-10
+DP-117,Vivek Hegde,Bengaluru,EV Scooter,10,2024-03-07
+DP-118,Siddharth Das,Chandigarh,EV Scooter,15,2023-10-09
+DP-119,Sandeep Pandey,Mumbai,Bike,40,2021-09-19
+DP-120,Vikram Pillai,Chennai,Scooter,36,2022-01-17
+DP-121,Karthik Deshmukh,Kolkata,Bike,10,2024-03-07
+DP-122,Aditi Sharma,Bengaluru,EV Scooter,14,2023-11-08
+DP-123,Rhea Banerjee,Bengaluru,Scooter,27,2022-10-14
+DP-124,Aishwarya Joshi,Jaipur,Bike,4,2024-09-03
+DP-125,Tushar Patel,Kolkata,Bike,51,2020-10-24
+DP-126,Meera Shetty,Delhi,Scooter,32,2022-05-17
+DP-127,Gaurav Agarwal,Chandigarh,EV Scooter,7,2024-06-05
+DP-128,Ananya Mehta,Chennai,EV Scooter,49,2020-12-23
+DP-129,Divya Iyer,Bengaluru,Scooter,25,2022-12-13
+DP-130,Mansi Iyer,Kolkata,Bike,40,2021-09-19
+DP-131,Akash Mehta,Mumbai,Bike,18,2023-07-11
+DP-132,Simran Kulkarni,Hyderabad,Bike,37,2021-12-18
+DP-133,Komal Gupta,Bengaluru,EV Scooter,38,2021-11-18
+DP-134,Dev Banerjee,Mumbai,Bike,52,2020-09-24
+DP-135,Divya Reddy,Delhi,Bike,49,2020-12-23
+DP-136,Rajesh Menon,Ahmedabad,Bike,42,2021-07-21
+DP-137,Aditi Gupta,Pune,EV Scooter,5,2024-08-04
+DP-138,Aarav Das,Bengaluru,Bike,3,2024-10-03
+DP-139,Mansi Hegde,Delhi,Bike,14,2023-11-08
+DP-140,Simran Bhat,Hyderabad,EV Scooter,17,2023-08-10
+DP-141,Kunal Pandey,Delhi,Scooter,13,2023-12-08
+DP-142,Arjun Reddy,Bengaluru,Bike,49,2020-12-23
+DP-143,Ritika Reddy,Bengaluru,Bike,31,2022-06-16
+DP-144,Meera Banerjee,Mumbai,EV Scooter,2,2024-11-02
+DP-145,Deepak Kapoor,Jaipur,Scooter,5,2024-08-04
+DP-146,Simran Subramanian,Hyderabad,Bike,27,2022-10-14
+DP-147,Kavya Kapoor,Delhi,EV Scooter,12,2024-01-07
+DP-148,Nikhil Nair,Chandigarh,Scooter,9,2024-04-06
+DP-149,Pooja Kapoor,Bengaluru,Bike,37,2021-12-18
+DP-150,Pranav Shetty,Bengaluru,Bike,18,2023-07-11
+DP-151,Aditya Kulkarni,Mumbai,Bike,10,2024-03-07
+DP-152,Pranav Hegde,Delhi,EV Scooter,11,2024-02-06
+DP-153,Bhavna Kapoor,Kolkata,Scooter,29,2022-08-15
+DP-154,Dev Banerjee,Mumbai,EV Scooter,29,2022-08-15
+DP-155,Meera Reddy,Pune,Bike,22,2023-03-13
+DP-156,Varun Verma,Hyderabad,Scooter,52,2020-09-24
+DP-157,Nandini Patel,Bengaluru,Scooter,8,2024-05-06
+DP-158,Arjun Chatterjee,Ahmedabad,Bike,48,2021-01-22
+DP-159,Nandini Pillai,Kolkata,Scooter,33,2022-04-17
+DP-160,Aditya Hegde,Bengaluru,Bike,30,2022-07-16
+DP-161,Sandeep Mehta,Pune,Bike,25,2022-12-13
+DP-162,Arjun Kapoor,Bengaluru,Bike,20,2023-05-12
+DP-163,Kunal Menon,Bengaluru,Scooter,36,2022-01-17
+DP-164,Dev Malhotra,Bengaluru,Bike,26,2022-11-13
+DP-165,Rajesh Hegde,Jaipur,Scooter,23,2023-02-11
+DP-166,Rajesh Patel,Pune,Bike,8,2024-05-06
+DP-167,Swati Hegde,Chennai,Scooter,50,2020-11-23
+DP-168,Priya Verma,Ahmedabad,Bike,30,2022-07-16
+DP-169,Ishita Chatterjee,Chennai,EV Scooter,35,2022-02-16
+DP-170,Komal Sharma,Pune,EV Scooter,6,2024-07-05
+DP-171,Mansi Sharma,Delhi,Scooter,34,2022-03-18
+DP-172,Sonia Das,Hyderabad,Scooter,41,2021-08-20
+DP-173,Divya Reddy,Delhi,EV Scooter,37,2021-12-18
+DP-174,Kavya Mishra,Chennai,Scooter,15,2023-10-09
+DP-175,Priya Malhotra,Pune,Scooter,4,2024-09-03
+DP-176,Harsh Reddy,Mumbai,Bike,28,2022-09-14
+DP-177,Manish Malhotra,Chandigarh,Bike,47,2021-02-21
+DP-178,Kavya Gupta,Bengaluru,Scooter,6,2024-07-05
+DP-179,Karthik Malhotra,Mumbai,EV Scooter,25,2022-12-13
+DP-180,Mansi Malhotra,Ahmedabad,EV Scooter,2,2024-11-02
+DP-181,Kavya Patel,Bengaluru,EV Scooter,46,2021-03-23
+DP-182,Harsh Sen,Chandigarh,Bike,24,2023-01-12
+DP-183,Priya Deshmukh,Chandigarh,Bike,17,2023-08-10
+DP-184,Vikram Shah,Bengaluru,Bike,40,2021-09-19
+DP-185,Arjun Chatterjee,Chandigarh,Bike,40,2021-09-19
+DP-186,Bhavna Sharma,Kolkata,Scooter,48,2021-01-22
+DP-187,Varun Agarwal,Ahmedabad,Scooter,22,2023-03-13
+DP-188,Meera Sharma,Delhi,Bike,11,2024-02-06
+DP-189,Varun Patel,Bengaluru,Bike,40,2021-09-19
+DP-190,Nikhil Reddy,Delhi,Bike,6,2024-07-05
+DP-191,Akash Pillai,Ahmedabad,Bike,34,2022-03-18
+DP-192,Deepak Rao,Delhi,Bike,30,2022-07-16
+DP-193,Bhavna Gupta,Bengaluru,EV Scooter,40,2021-09-19
+DP-194,Surya Nair,Mumbai,Bike,45,2021-04-22
+DP-195,Arjun Agarwal,Kolkata,Bike,5,2024-08-04
+DP-196,Rhea Hegde,Bengaluru,Bike,21,2023-04-12
+DP-197,Vikram Iyer,Bengaluru,EV Scooter,36,2022-01-17
+DP-198,Rohan Gupta,Pune,Bike,26,2022-11-13
+DP-199,Aditya Bhat,Pune,EV Scooter,34,2022-03-18
+DP-200,Harsh Patel,Hyderabad,Bike,27,2022-10-14
+DP-201,Vivek Subramanian,Mumbai,Scooter,45,2021-04-22
+DP-202,Aishwarya Mishra,Pune,Bike,44,2021-05-22
+DP-203,Varun Kulkarni,Jaipur,Bike,32,2022-05-17
+DP-204,Divya Sharma,Delhi,Scooter,12,2024-01-07
+DP-205,Shreya Shetty,Pune,EV Scooter,46,2021-03-23
+DP-206,Tushar Chatterjee,Ahmedabad,Scooter,3,2024-10-03
+DP-207,Sandeep Verma,Hyderabad,EV Scooter,12,2024-01-07
+DP-208,Deepak Hegde,Bengaluru,Bike,45,2021-04-22
+DP-209,Mansi Hegde,Bengaluru,Bike,6,2024-07-05
+DP-210,Rahul Kulkarni,Pune,Scooter,47,2021-02-21
+DP-211,Tanvi Shah,Pune,Bike,25,2022-12-13
+DP-212,Deepak Shetty,Hyderabad,Bike,15,2023-10-09
+DP-213,Karthik Pandey,Ahmedabad,Scooter,12,2024-01-07
+DP-214,Ananya Agarwal,Bengaluru,Scooter,43,2021-06-21
+DP-215,Karthik Rao,Jaipur,Bike,50,2020-11-23
+DP-216,Tushar Pandey,Kolkata,Bike,51,2020-10-24
+DP-217,Gaurav Nair,Bengaluru,Bike,8,2024-05-06
+DP-218,Vivek Pillai,Bengaluru,EV Scooter,25,2022-12-13
+DP-219,Ritika Gupta,Mumbai,EV Scooter,39,2021-10-19
+DP-220,Sonia Reddy,Mumbai,Scooter,41,2021-08-20
+DP-221,Akash Bhat,Kolkata,Bike,21,2023-04-12
+DP-222,Pallavi Iyer,Mumbai,Bike,44,2021-05-22
+DP-223,Kavya Reddy,Delhi,Bike,42,2021-07-21
+DP-224,Simran Choudhary,Delhi,Scooter,29,2022-08-15
+DP-225,Pranav Sen,Kolkata,Scooter,19,2023-06-11
+DP-226,Rohan Nair,Mumbai,Bike,27,2022-10-14
+DP-227,Varun Das,Mumbai,Bike,3,2024-10-03
+DP-228,Neha Das,Bengaluru,Scooter,52,2020-09-24
+DP-229,Meera Kapoor,Mumbai,Bike,32,2022-05-17
+DP-230,Aditi Kulkarni,Bengaluru,Bike,3,2024-10-03
+DP-231,Ishita Kapoor,Delhi,Bike,29,2022-08-15
+DP-232,Nikhil Nair,Jaipur,Bike,12,2024-01-07
+DP-233,Bhavna Singh,Delhi,Bike,49,2020-12-23
+DP-234,Dev Shetty,Delhi,EV Scooter,11,2024-02-06
+DP-235,Varun Pillai,Bengaluru,Scooter,50,2020-11-23
+DP-236,Rahul Pandey,Mumbai,Bike,44,2021-05-22
+DP-237,Simran Pillai,Chennai,Scooter,45,2021-04-22
+DP-238,Simran Shah,Delhi,Bike,33,2022-04-17
+DP-239,Neha Bhat,Hyderabad,Bike,23,2023-02-11
+DP-240,Varun Joshi,Chennai,Scooter,41,2021-08-20
+DP-241,Rajesh Das,Mumbai,Scooter,11,2024-02-06
+DP-242,Komal Rao,Mumbai,Scooter,48,2021-01-22
+DP-243,Varun Shetty,Delhi,Scooter,25,2022-12-13
+DP-244,Sonia Banerjee,Hyderabad,Bike,13,2023-12-08
+DP-245,Ritika Shah,Mumbai,Bike,24,2023-01-12
+DP-246,Kavya Reddy,Delhi,Bike,19,2023-06-11
+DP-247,Karthik Mishra,Delhi,EV Scooter,47,2021-02-21
+DP-248,Simran Singh,Jaipur,EV Scooter,32,2022-05-17
+DP-249,Gaurav Patel,Mumbai,Bike,21,2023-04-12
+DP-250,Nikhil Nair,Mumbai,Scooter,39,2021-10-19
+DP-251,Aarav Subramanian,Hyderabad,Bike,52,2020-09-24
+DP-252,Simran Banerjee,Kolkata,Scooter,13,2023-12-08
+DP-253,Neha Mishra,Ahmedabad,EV Scooter,15,2023-10-09
+DP-254,Aishwarya Iyer,Chennai,Bike,9,2024-04-06
+DP-255,Karthik Menon,Pune,EV Scooter,23,2023-02-11
+DP-256,Vivek Joshi,Kolkata,Bike,38,2021-11-18
+DP-257,Kavya Agarwal,Kolkata,Bike,8,2024-05-06
+DP-258,Kunal Reddy,Ahmedabad,EV Scooter,43,2021-06-21
+DP-259,Sonia Subramanian,Bengaluru,Scooter,44,2021-05-22
+DP-260,Shreya Verma,Pune,Bike,11,2024-02-06
+DP-261,Varun Malhotra,Hyderabad,Scooter,7,2024-06-05
+DP-262,Komal Patel,Ahmedabad,Scooter,41,2021-08-20
+DP-263,Rohan Sen,Delhi,Bike,23,2023-02-11
+DP-264,Nandini Nair,Delhi,Bike,26,2022-11-13
+DP-265,Tanvi Rao,Mumbai,Bike,15,2023-10-09
+DP-266,Rajesh Malhotra,Chennai,Bike,3,2024-10-03
+DP-267,Rhea Sen,Delhi,Bike,14,2023-11-08
+DP-268,Rahul Iyer,Ahmedabad,Bike,45,2021-04-22
+DP-269,Pooja Reddy,Ahmedabad,Bike,42,2021-07-21
+DP-270,Rhea Verma,Hyderabad,Bike,18,2023-07-11
+DP-271,Meera Das,Kolkata,EV Scooter,24,2023-01-12
+DP-272,Vikram Mishra,Hyderabad,EV Scooter,16,2023-09-09
+DP-273,Tanvi Iyer,Pune,Bike,49,2020-12-23
+DP-274,Ritika Chatterjee,Mumbai,Bike,49,2020-12-23
+DP-275,Neha Joshi,Kolkata,Bike,46,2021-03-23
+DP-276,Pranav Reddy,Delhi,Bike,12,2024-01-07
+DP-277,Nandini Sen,Chennai,Scooter,51,2020-10-24
+DP-278,Deepak Sharma,Delhi,Bike,17,2023-08-10
+DP-279,Vikram Joshi,Delhi,EV Scooter,23,2023-02-11
+DP-280,Nandini Reddy,Bengaluru,EV Scooter,42,2021-07-21
+DP-281,Tushar Hegde,Chandigarh,EV Scooter,51,2020-10-24
+DP-282,Rajesh Shetty,Bengaluru,Bike,43,2021-06-21
+DP-283,Nidhi Deshmukh,Mumbai,Scooter,7,2024-06-05
+DP-284,Pallavi Sen,Delhi,EV Scooter,33,2022-04-17
+DP-285,Simran Das,Kolkata,Bike,19,2023-06-11
+DP-286,Ananya Banerjee,Pune,Bike,48,2021-01-22
+DP-287,Varun Mishra,Delhi,Bike,26,2022-11-13
+DP-288,Aditya Shetty,Mumbai,Bike,12,2024-01-07
+DP-289,Aditi Subramanian,Delhi,Scooter,37,2021-12-18
+DP-290,Aditi Reddy,Bengaluru,Scooter,42,2021-07-21
+DP-291,Tushar Chatterjee,Chandigarh,Bike,14,2023-11-08
+DP-292,Dev Patel,Chennai,Scooter,3,2024-10-03
+DP-293,Sneha Reddy,Jaipur,Bike,36,2022-01-17
+DP-294,Simran Banerjee,Ahmedabad,Scooter,24,2023-01-12
+DP-295,Ananya Mehta,Bengaluru,Scooter,9,2024-04-06
+DP-296,Harsh Rao,Bengaluru,EV Scooter,30,2022-07-16
+DP-297,Kunal Singh,Delhi,Scooter,33,2022-04-17
+DP-298,Sneha Mehta,Hyderabad,Bike,18,2023-07-11
+DP-299,Ishita Banerjee,Chennai,Bike,49,2020-12-23
+DP-300,Meera Gupta,Chandigarh,Scooter,53,2020-08-25
+DP-301,Vivek Shah,Delhi,Bike,33,2022-04-17
+DP-302,Nidhi Kulkarni,Mumbai,Scooter,47,2021-02-21
+DP-303,Shreya Sharma,Bengaluru,Bike,16,2023-09-09
+DP-304,Dev Sen,Jaipur,Scooter,48,2021-01-22
+DP-305,Rohan Agarwal,Chennai,Scooter,23,2023-02-11
+DP-306,Rahul Choudhary,Delhi,Scooter,17,2023-08-10
+DP-307,Yash Das,Delhi,EV Scooter,21,2023-04-12
+DP-308,Dev Kulkarni,Bengaluru,Bike,33,2022-04-17
+DP-309,Manish Chatterjee,Pune,Bike,6,2024-07-05
+DP-310,Akash Pillai,Hyderabad,Bike,53,2020-08-25
+DP-311,Aditi Agarwal,Bengaluru,Bike,39,2021-10-19
+DP-312,Manish Shah,Kolkata,Scooter,20,2023-05-12
+DP-313,Vikram Bhat,Hyderabad,EV Scooter,20,2023-05-12
+DP-314,Neha Mehta,Mumbai,Scooter,26,2022-11-13
+DP-315,Swati Rao,Jaipur,Bike,23,2023-02-11
+DP-316,Nidhi Singh,Mumbai,Scooter,17,2023-08-10
+DP-317,Simran Verma,Chandigarh,Bike,37,2021-12-18
+DP-318,Kunal Rao,Mumbai,EV Scooter,17,2023-08-10
+DP-319,Nikhil Choudhary,Pune,Bike,50,2020-11-23
+DP-320,Deepak Patel,Mumbai,Scooter,50,2020-11-23
+DP-321,Tanvi Chatterjee,Mumbai,Bike,5,2024-08-04
+DP-322,Sandeep Mehta,Pune,Bike,22,2023-03-13
+DP-323,Sneha Banerjee,Kolkata,Bike,29,2022-08-15
+DP-324,Gaurav Reddy,Delhi,Scooter,40,2021-09-19
+DP-325,Vikram Malhotra,Ahmedabad,Scooter,29,2022-08-15
+DP-326,Harsh Patel,Bengaluru,Bike,19,2023-06-11
+DP-327,Deepak Pillai,Bengaluru,Bike,43,2021-06-21
+DP-328,Divya Nair,Hyderabad,Bike,33,2022-04-17
+DP-329,Harsh Kapoor,Bengaluru,Bike,32,2022-05-17
+DP-330,Varun Patel,Bengaluru,Scooter,13,2023-12-08
+DP-331,Nidhi Iyer,Mumbai,Scooter,18,2023-07-11
+DP-332,Gaurav Hegde,Kolkata,Scooter,32,2022-05-17
+DP-333,Simran Singh,Mumbai,Bike,41,2021-08-20
+DP-334,Priya Das,Jaipur,EV Scooter,39,2021-10-19
+DP-335,Simran Banerjee,Mumbai,Scooter,49,2020-12-23
+DP-336,Manish Chatterjee,Pune,Bike,11,2024-02-06
+DP-337,Yash Malhotra,Bengaluru,Bike,14,2023-11-08
+DP-338,Tanvi Joshi,Pune,Scooter,48,2021-01-22
+DP-339,Priya Kapoor,Mumbai,EV Scooter,23,2023-02-11
+DP-340,Tanvi Gupta,Mumbai,Bike,19,2023-06-11
+DP-341,Aditi Menon,Chennai,Bike,32,2022-05-17
+DP-342,Divya Iyer,Mumbai,Bike,52,2020-09-24
+DP-343,Pallavi Iyer,Mumbai,Bike,16,2023-09-09
+DP-344,Vivek Reddy,Mumbai,Bike,38,2021-11-18
+DP-345,Karthik Banerjee,Mumbai,Bike,6,2024-07-05
+DP-346,Varun Pandey,Ahmedabad,Scooter,50,2020-11-23
+DP-347,Bhavna Hegde,Jaipur,Bike,12,2024-01-07
+DP-348,Ishita Pandey,Bengaluru,EV Scooter,51,2020-10-24
+DP-349,Shreya Banerjee,Ahmedabad,Bike,43,2021-06-21
+DP-350,Akash Bhat,Delhi,EV Scooter,47,2021-02-21
+DP-351,Sonia Bhat,Bengaluru,Bike,10,2024-03-07
+DP-352,Ishita Menon,Kolkata,EV Scooter,19,2023-06-11
+DP-353,Deepak Pandey,Jaipur,Bike,16,2023-09-09
+DP-354,Vikram Hegde,Kolkata,Bike,21,2023-04-12
+DP-355,Aditi Nair,Mumbai,Bike,49,2020-12-23
+DP-356,Simran Sen,Pune,Bike,14,2023-11-08
+DP-357,Nidhi Sen,Mumbai,Scooter,9,2024-04-06
+DP-358,Aditi Rao,Mumbai,Bike,26,2022-11-13
+DP-359,Pallavi Rao,Bengaluru,Bike,37,2021-12-18
+DP-360,Nidhi Nair,Hyderabad,Bike,31,2022-06-16
+DP-361,Aditya Kulkarni,Bengaluru,Bike,51,2020-10-24
+DP-362,Harsh Choudhary,Kolkata,Scooter,26,2022-11-13
+DP-363,Dev Das,Delhi,Bike,37,2021-12-18
+DP-364,Vivek Verma,Jaipur,Bike,16,2023-09-09
+DP-365,Sonia Menon,Mumbai,Scooter,37,2021-12-18
+DP-366,Tushar Mishra,Pune,Scooter,53,2020-08-25
+DP-367,Surya Bhat,Mumbai,Scooter,10,2024-03-07
+DP-368,Kavya Banerjee,Mumbai,Bike,42,2021-07-21
+DP-369,Akash Choudhary,Delhi,Scooter,39,2021-10-19
+DP-370,Pooja Singh,Ahmedabad,Bike,19,2023-06-11
+DP-371,Deepak Das,Chennai,Bike,35,2022-02-16
+DP-372,Dev Sen,Kolkata,Scooter,19,2023-06-11
+DP-373,Swati Kapoor,Pune,EV Scooter,11,2024-02-06
+DP-374,Rajesh Sharma,Mumbai,EV Scooter,19,2023-06-11
+DP-375,Simran Rao,Mumbai,Bike,4,2024-09-03
+DP-376,Aditi Das,Kolkata,Bike,39,2021-10-19
+DP-377,Kavya Joshi,Mumbai,Scooter,30,2022-07-16
+DP-378,Sonia Sharma,Mumbai,Scooter,22,2023-03-13
+DP-379,Simran Verma,Bengaluru,Bike,2,2024-11-02
+DP-380,Swati Chatterjee,Hyderabad,EV Scooter,10,2024-03-07
+DP-381,Manish Reddy,Ahmedabad,Bike,12,2024-01-07
+DP-382,Nandini Iyer,Delhi,Scooter,9,2024-04-06
+DP-383,Aarav Hegde,Chennai,Bike,9,2024-04-06
+DP-384,Rohan Chatterjee,Delhi,Bike,45,2021-04-22
+DP-385,Vikram Pandey,Jaipur,EV Scooter,51,2020-10-24
+DP-386,Kunal Reddy,Chandigarh,Bike,25,2022-12-13
+DP-387,Vivek Shetty,Mumbai,Scooter,30,2022-07-16
+DP-388,Vivek Bhat,Mumbai,Bike,52,2020-09-24
+DP-389,Tushar Joshi,Delhi,Bike,38,2021-11-18
+DP-390,Vikram Shah,Mumbai,Bike,31,2022-06-16
+DP-391,Sonia Pillai,Bengaluru,Bike,16,2023-09-09
+DP-392,Rhea Kulkarni,Kolkata,Scooter,37,2021-12-18
+DP-393,Nikhil Das,Mumbai,Bike,52,2020-09-24
+DP-394,Surya Kulkarni,Hyderabad,EV Scooter,17,2023-08-10
+DP-395,Simran Patel,Chennai,EV Scooter,18,2023-07-11
+DP-396,Varun Choudhary,Delhi,Bike,36,2022-01-17
+DP-397,Swati Mishra,Ahmedabad,Scooter,27,2022-10-14
+DP-398,Vivek Shetty,Delhi,Scooter,51,2020-10-24
+DP-399,Siddharth Menon,Kolkata,Bike,38,2021-11-18
+DP-400,Ritika Das,Delhi,EV Scooter,14,2023-11-08
+DP-401,Nidhi Shetty,Mumbai,Scooter,16,2023-09-09
+DP-402,Komal Iyer,Bengaluru,Bike,16,2023-09-09
+DP-403,Arjun Sharma,Delhi,Bike,9,2024-04-06
+DP-404,Rahul Joshi,Bengaluru,Scooter,42,2021-07-21
+DP-405,Aarav Kulkarni,Chennai,EV Scooter,18,2023-07-11
+DP-406,Rajesh Subramanian,Jaipur,Scooter,7,2024-06-05
+DP-407,Kavya Kapoor,Bengaluru,Scooter,37,2021-12-18
+DP-408,Vikram Singh,Kolkata,Scooter,43,2021-06-21
+DP-409,Rahul Kapoor,Bengaluru,Bike,13,2023-12-08
+DP-410,Gaurav Pandey,Chandigarh,Bike,46,2021-03-23
+DP-411,Arjun Banerjee,Hyderabad,Bike,32,2022-05-17
+DP-412,Komal Pillai,Bengaluru,Scooter,23,2023-02-11
+DP-413,Nidhi Gupta,Delhi,EV Scooter,48,2021-01-22
+DP-414,Komal Banerjee,Hyderabad,EV Scooter,28,2022-09-14
+DP-415,Divya Kapoor,Pune,Scooter,15,2023-10-09
+DP-416,Surya Subramanian,Hyderabad,Scooter,46,2021-03-23
+DP-417,Surya Kapoor,Chennai,Scooter,52,2020-09-24
+DP-418,Nandini Agarwal,Bengaluru,Bike,26,2022-11-13
+DP-419,Nikhil Rao,Mumbai,Scooter,47,2021-02-21
+DP-420,Pooja Banerjee,Chandigarh,Scooter,27,2022-10-14

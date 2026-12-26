@@ -1,0 +1,80 @@
+{
+  "name": "Swiggy Dark Slate Theme",
+  "dataColors": [
+    "#FC8019",
+    "#2DD4BF",
+    "#FFA14D",
+    "#F87171",
+    "#60A5FA",
+    "#F59E0B",
+    "#A78BFA",
+    "#4A5268"
+  ],
+  "background": "#0F1117",
+  "foreground": "#F3F4F6",
+  "tableAccent": "#FC8019",
+  "good": "#2DD4BF",
+  "neutral": "#F59E0B",
+  "bad": "#F87171",
+  "maximum": "#FC8019",
+  "center": "#FFA14D",
+  "minimum": "#272B38",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Bold",
+      "color": "#F3F4F6"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F3F4F6"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#9CA3AF"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#D1D5DB"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#171A23" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#272B38" } },
+            "radius": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": { "solid": { "color": "#171A23" } },
+            "foreground": { "solid": { "color": "#9CA3AF" } }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0F1117" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

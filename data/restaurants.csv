@@ -1,0 +1,181 @@
+restaurant_id,restaurant_name,cuisine,city,area,rating,review_count,avg_prep_min
+REST-001,Coastal Biryani House,Hyderabadi,Pune,Aundh,4.3,377,20
+REST-002,Banyan Sweets,Desserts & Drinks,Pune,Aundh,4.1,330,14
+REST-003,Golden Tandoor,North Indian,Delhi,Hauz Khas,4.1,518,20
+REST-004,Spice Chaat Corner,Street Food,Pune,Hinjewadi,4.3,322,16
+REST-005,Charcoal Pan,Indo-Chinese,Kolkata,Park Street,3.2,120,23
+REST-006,Bistro Bites,Street Food,Bengaluru,HSR Layout,4.0,456,15
+REST-007,Mint Express,South Indian,Bengaluru,HSR Layout,4.3,590,14
+REST-008,Copper Express,South Indian,Chandigarh,Mohali Phase 7,4.5,481,13
+REST-009,Deccan Rasoi,North Indian,Chennai,Adyar,3.6,174,23
+REST-010,Spice Haveli,North Indian,Bengaluru,HSR Layout,4.1,249,18
+REST-011,Spice Darbar,North Indian,Pune,Hinjewadi,4.3,329,14
+REST-012,Velvet Junction,Street Food,Chennai,Velachery,4.1,583,10
+REST-013,Urban Bites,Street Food,Mumbai,Lower Parel,4.3,2402,15
+REST-014,Mint Junction,Street Food,Chandigarh,Sector 43,4.8,710,12
+REST-015,Deccan Cafe,South Indian,Bengaluru,HSR Layout,3.8,268,15
+REST-016,Pepper Pan,Indo-Chinese,Mumbai,Lower Parel,3.6,847,14
+REST-017,Royal Sweets,Desserts & Drinks,Kolkata,Park Street,4.1,146,21
+REST-018,Banyan Darbar,North Indian,Bengaluru,Koramangala,4.2,233,10
+REST-019,Copper Parlour,Desserts & Drinks,Bengaluru,Jayanagar,4.9,1597,21
+REST-020,Velvet Nizami Kitchen,Hyderabadi,Pune,Baner,3.9,707,25
+REST-021,Banyan Tandoor,North Indian,Delhi,Rajouri Garden,3.9,169,15
+REST-022,Royal Handi,Hyderabadi,Kolkata,Behala,4.0,654,21
+REST-023,Banyan Parlour,Desserts & Drinks,Pune,Baner,3.9,1141,19
+REST-024,Saffron Kitchen,North Indian,Delhi,Saket,4.0,1308,22
+REST-025,Banyan Haveli,North Indian,Hyderabad,Begumpet,4.0,204,22
+REST-026,Deccan Cafe - Prahlad Nagar,South Indian,Ahmedabad,Prahlad Nagar,4.4,100,17
+REST-027,Saffron Flame,Hyderabadi,Mumbai,Dadar,4.3,550,20
+REST-028,Urban Kitchen,North Indian,Mumbai,Powai,4.9,560,14
+REST-029,Deccan Parlour,Desserts & Drinks,Bengaluru,Indiranagar,3.8,1262,16
+REST-030,Bistro Biryani House,Hyderabadi,Pune,Hinjewadi,3.4,499,19
+REST-031,Deccan Handi,Hyderabadi,Mumbai,Powai,3.9,397,23
+REST-032,Zaffran Biryani House,Hyderabadi,Mumbai,Bandra,4.5,519,25
+REST-033,Velvet Nizami Kitchen - Hauz Khas,Hyderabadi,Delhi,Hauz Khas,4.2,542,18
+REST-034,Charcoal Parlour,Desserts & Drinks,Ahmedabad,SG Highway,3.9,308,17
+REST-035,Spice Darbar - Viman Nagar,North Indian,Pune,Viman Nagar,3.9,654,18
+REST-036,Bistro Gali,Street Food,Bengaluru,Whitefield,4.1,374,13
+REST-037,Velvet Bakehouse,Desserts & Drinks,Jaipur,C-Scheme,4.3,1655,16
+REST-038,Coastal Handi,Hyderabadi,Delhi,Saket,4.7,800,23
+REST-039,Spice Express,South Indian,Pune,Viman Nagar,3.1,399,20
+REST-040,Golden Pan,Indo-Chinese,Jaipur,C-Scheme,4.8,177,10
+REST-041,Golden Nizami Kitchen,Hyderabadi,Mumbai,Malad,4.7,881,16
+REST-042,Deccan Flame,Hyderabadi,Bengaluru,Koramangala,3.9,895,16
+REST-043,Malabar Express,South Indian,Kolkata,Salt Lake,4.2,368,11
+REST-044,Masala Junction,Street Food,Mumbai,Lower Parel,4.4,633,19
+REST-045,Deccan Noodle Bar,Indo-Chinese,Ahmedabad,Prahlad Nagar,4.2,1358,10
+REST-046,Pepper Bakehouse,Desserts & Drinks,Delhi,Lajpat Nagar,4.3,621,14
+REST-047,Velvet Pan,Indo-Chinese,Bengaluru,Indiranagar,4.7,1098,12
+REST-048,Spice Handi,Hyderabadi,Bengaluru,Whitefield,4.4,1339,19
+REST-049,Coastal Darbar,North Indian,Bengaluru,Malleshwaram,4.1,1601,14
+REST-050,Zaffran Bakehouse,Desserts & Drinks,Chennai,OMR,3.8,941,16
+REST-051,Malabar Noodle Bar,Indo-Chinese,Bengaluru,Malleshwaram,4.0,347,23
+REST-052,Zaffran Express,South Indian,Chennai,OMR,4.1,615,12
+REST-053,Clay Darbar,North Indian,Chandigarh,Mohali Phase 7,4.3,2079,12
+REST-054,Royal Noodle Bar,Indo-Chinese,Bengaluru,Koramangala,4.1,601,18
+REST-055,Pepper Chaat Corner,Street Food,Bengaluru,HSR Layout,4.1,210,14
+REST-056,Saffron Sweets,Desserts & Drinks,Chennai,Anna Nagar,4.6,715,12
+REST-057,Charcoal Pan - Baner,Indo-Chinese,Pune,Baner,4.6,253,13
+REST-058,Pepper Creamery,Desserts & Drinks,Kolkata,New Town,4.3,255,15
+REST-059,Velvet Cafe,South Indian,Delhi,Dwarka,4.6,295,10
+REST-060,Mint Handi,Hyderabadi,Pune,Hinjewadi,4.0,561,21
+REST-061,Nizam Handi,Hyderabadi,Hyderabad,Gachibowli,3.7,153,19
+REST-062,Velvet Biryani House,Hyderabadi,Mumbai,Malad,4.0,3325,20
+REST-063,Masala Biryani House,Hyderabadi,Mumbai,Andheri West,4.2,457,27
+REST-064,Saffron Darbar,North Indian,Chandigarh,Mohali Phase 7,4.5,808,17
+REST-065,Zaffran Tiffin Co.,South Indian,Bengaluru,Whitefield,3.8,100,19
+REST-066,Royal Biryani House,Hyderabadi,Hyderabad,Jubilee Hills,4.7,795,23
+REST-067,Copper Cafe,South Indian,Delhi,Saket,4.2,341,17
+REST-068,Deccan Cafe - New Town,South Indian,Kolkata,New Town,4.3,233,29
+REST-069,Urban Handi,Hyderabadi,Bengaluru,Indiranagar,4.3,261,16
+REST-070,Tandoor Bhavan,South Indian,Pune,Koregaon Park,3.4,2266,19
+REST-071,Copper Gali,Street Food,Bengaluru,Indiranagar,3.9,434,15
+REST-072,Malabar Chaat Corner,Street Food,Hyderabad,Kondapur,4.7,193,19
+REST-073,Zaffran Darbar,North Indian,Mumbai,Powai,3.7,1419,18
+REST-074,Clay Sweets,Desserts & Drinks,Bengaluru,Whitefield,4.3,294,18
+REST-075,Clay Kitchen,North Indian,Jaipur,Vaishali Nagar,4.7,416,20
+REST-076,Coastal Flame,Hyderabadi,Bengaluru,HSR Layout,4.1,517,21
+REST-077,Velvet Handi,Hyderabadi,Delhi,Connaught Place,4.7,1137,28
+REST-078,Spice Creamery,Desserts & Drinks,Pune,Kothrud,4.5,534,15
+REST-079,Pepper Junction,Street Food,Bengaluru,Indiranagar,4.7,556,18
+REST-080,Urban Parlour,Desserts & Drinks,Kolkata,Gariahat,3.6,849,15
+REST-081,Masala Sweets,Desserts & Drinks,Bengaluru,Malleshwaram,4.0,839,11
+REST-082,Coastal Tiffin Co.,South Indian,Mumbai,Lower Parel,4.3,558,16
+REST-083,Velvet Junction - Banjara Hills,Street Food,Hyderabad,Banjara Hills,3.9,293,20
+REST-084,Urban Tandoor,North Indian,Mumbai,Andheri West,4.4,177,10
+REST-085,Spice Biryani House,Hyderabadi,Mumbai,Andheri West,3.5,4768,25
+REST-086,Malabar Biryani House,Hyderabadi,Pune,Koregaon Park,4.0,114,26
+REST-087,Banyan Bites,Street Food,Chandigarh,Sector 43,4.2,220,14
+REST-088,Malabar Express - Lajpat Nagar,South Indian,Delhi,Lajpat Nagar,4.6,151,15
+REST-089,Urban Flame,Hyderabadi,Hyderabad,Kondapur,4.3,547,26
+REST-090,Copper Express - Kondapur,South Indian,Hyderabad,Kondapur,3.7,159,17
+REST-091,Coastal Express,South Indian,Ahmedabad,Maninagar,4.3,255,16
+REST-092,Copper Gali - Whitefield,Street Food,Bengaluru,Whitefield,4.1,260,19
+REST-093,Coastal Junction,Street Food,Delhi,Rajouri Garden,4.1,704,21
+REST-094,Mint Noodle Bar,Indo-Chinese,Bengaluru,Koramangala,4.8,227,11
+REST-095,Zaffran Haveli,North Indian,Chennai,T. Nagar,4.0,835,12
+REST-096,Nizam Parlour,Desserts & Drinks,Chandigarh,Mohali Phase 7,3.8,322,21
+REST-097,Spice Haveli - Koramangala,North Indian,Bengaluru,Koramangala,4.9,465,12
+REST-098,Velvet Express,South Indian,Pune,Viman Nagar,4.2,990,15
+REST-099,Velvet Tandoor,North Indian,Kolkata,New Town,4.2,886,18
+REST-100,Saffron Haveli,North Indian,Bengaluru,Indiranagar,4.5,241,17
+REST-101,Royal Biryani House - Dadar,Hyderabadi,Mumbai,Dadar,3.9,1872,24
+REST-102,Deccan Cafe - Gariahat,South Indian,Kolkata,Gariahat,4.0,857,19
+REST-103,Golden Kitchen,North Indian,Mumbai,Bandra,4.0,2217,15
+REST-104,Spice Express - Rajouri Garden,South Indian,Delhi,Rajouri Garden,4.2,633,12
+REST-105,Tandoor Pan,Indo-Chinese,Delhi,Saket,4.1,764,19
+REST-106,Malabar Pan,Indo-Chinese,Delhi,Hauz Khas,3.9,436,11
+REST-107,Bistro Haveli,North Indian,Kolkata,Gariahat,4.1,427,19
+REST-108,Clay Express,South Indian,Delhi,Hauz Khas,3.9,2490,17
+REST-109,Deccan Nizami Kitchen,Hyderabadi,Delhi,Rajouri Garden,4.5,1104,24
+REST-110,Royal Express,South Indian,Bengaluru,Malleshwaram,4.3,362,13
+REST-111,Velvet Flame,Hyderabadi,Mumbai,Malad,4.5,367,21
+REST-112,Tandoor Darbar,North Indian,Bengaluru,Koramangala,3.9,679,18
+REST-113,Malabar Junction,Street Food,Chennai,Adyar,4.4,1954,23
+REST-114,Masala Express,South Indian,Mumbai,Malad,4.1,229,27
+REST-115,Tandoor Bhavan - Vastrapur,South Indian,Ahmedabad,Vastrapur,4.1,516,19
+REST-116,Charcoal Junction,Street Food,Delhi,Rajouri Garden,3.9,606,12
+REST-117,Pepper Cafe,South Indian,Ahmedabad,Vastrapur,3.1,3637,18
+REST-118,Royal Gali,Street Food,Mumbai,Dadar,4.0,286,18
+REST-119,Pepper Handi,Hyderabadi,Bengaluru,Koramangala,3.5,1272,18
+REST-120,Deccan Express,South Indian,Chennai,Anna Nagar,4.4,661,15
+REST-121,Zaffran Rasoi,North Indian,Bengaluru,Whitefield,4.4,668,15
+REST-122,Pepper Handi - Gachibowli,Hyderabadi,Hyderabad,Gachibowli,4.6,212,20
+REST-123,Urban Noodle Bar,Indo-Chinese,Delhi,Lajpat Nagar,4.2,1257,22
+REST-124,Malabar Tiffin Co.,South Indian,Bengaluru,Indiranagar,4.5,288,11
+REST-125,Copper Bhavan,South Indian,Mumbai,Lower Parel,4.0,528,15
+REST-126,Coastal Chaat Corner,Street Food,Mumbai,Lower Parel,3.9,578,15
+REST-127,Saffron Junction,Street Food,Chandigarh,Mohali Phase 7,4.5,395,13
+REST-128,Mint Biryani House,Hyderabadi,Mumbai,Bandra,4.2,746,18
+REST-129,Tandoor Tandoor,North Indian,Pune,Hinjewadi,4.3,501,10
+REST-130,Deccan Flame - Behala,Hyderabadi,Kolkata,Behala,4.3,703,18
+REST-131,Velvet Flame - Behala,Hyderabadi,Kolkata,Behala,4.4,638,19
+REST-132,Coastal Tandoor,North Indian,Mumbai,Malad,4.2,136,18
+REST-133,Tandoor Rasoi,North Indian,Jaipur,Mansarovar,4.1,397,23
+REST-134,Nizam Flame,Hyderabadi,Pune,Koregaon Park,4.1,141,25
+REST-135,Charcoal Chaat Corner,Street Food,Bengaluru,Jayanagar,3.6,693,21
+REST-136,Banyan Sweets - Sector 22,Desserts & Drinks,Chandigarh,Sector 22,4.5,481,16
+REST-137,Saffron Tandoor,North Indian,Ahmedabad,Satellite,4.0,658,21
+REST-138,Pepper Express,South Indian,Mumbai,Andheri West,3.8,1353,28
+REST-139,Mint Chaat Corner,Street Food,Jaipur,Raja Park,3.7,3579,15
+REST-140,Masala Kitchen,North Indian,Mumbai,Dadar,4.1,141,23
+REST-141,Velvet Biryani House - Vaishali Nagar,Hyderabadi,Jaipur,Vaishali Nagar,4.3,569,26
+REST-142,Coastal Cafe,South Indian,Chandigarh,Sector 43,3.6,221,18
+REST-143,Banyan Junction,Street Food,Mumbai,Powai,4.1,172,18
+REST-144,Masala Bites,Street Food,Bengaluru,Jayanagar,3.7,118,21
+REST-145,Bistro Nizami Kitchen,Hyderabadi,Chennai,Mylapore,4.4,616,18
+REST-146,Spice Handi - Koramangala,Hyderabadi,Bengaluru,Koramangala,4.1,585,18
+REST-147,Coastal Bakehouse,Desserts & Drinks,Chennai,Velachery,3.7,227,20
+REST-148,Banyan Parlour - Powai,Desserts & Drinks,Mumbai,Powai,4.6,1674,13
+REST-149,Spice Express - Koregaon Park,South Indian,Pune,Koregaon Park,4.6,457,19
+REST-150,Copper Noodle Bar,Indo-Chinese,Pune,Kothrud,4.5,586,19
+REST-151,Clay Sweets - Andheri West,Desserts & Drinks,Mumbai,Andheri West,4.3,1231,15
+REST-152,Mint Darbar,North Indian,Delhi,Hauz Khas,4.7,325,18
+REST-153,Clay Bowl Co.,Indo-Chinese,Ahmedabad,Vastrapur,4.2,446,17
+REST-154,Royal Bites,Street Food,Delhi,Connaught Place,4.7,190,23
+REST-155,Nizam Bhavan,South Indian,Delhi,Hauz Khas,4.1,2086,15
+REST-156,Charcoal Gali,Street Food,Kolkata,Park Street,4.4,1360,12
+REST-157,Saffron Biryani House,Hyderabadi,Kolkata,Ballygunge,4.1,1343,25
+REST-158,Masala Flame,Hyderabadi,Chennai,Adyar,4.1,45,21
+REST-159,Pepper Biryani House,Hyderabadi,Bengaluru,HSR Layout,4.6,496,24
+REST-160,Tandoor Junction,Street Food,Kolkata,Behala,4.9,3581,22
+REST-161,Bistro Parlour,Desserts & Drinks,Jaipur,Mansarovar,3.9,564,16
+REST-162,Masala Cafe,South Indian,Mumbai,Malad,3.9,742,14
+REST-163,Copper Flame,Hyderabadi,Delhi,Dwarka,4.4,352,17
+REST-164,Mint Nizami Kitchen,Hyderabadi,Chandigarh,Sector 17,4.6,201,21
+REST-165,Clay Bowl Co. - Lower Parel,Indo-Chinese,Mumbai,Lower Parel,4.5,491,16
+REST-166,Clay Sweets - Indiranagar,Desserts & Drinks,Bengaluru,Indiranagar,4.5,242,13
+REST-167,Velvet Cafe - Vastrapur,South Indian,Ahmedabad,Vastrapur,3.8,368,17
+REST-168,Golden Chaat Corner,Street Food,Hyderabad,Banjara Hills,4.4,388,18
+REST-169,Zaffran Rasoi - Salt Lake,North Indian,Kolkata,Salt Lake,3.9,1193,19
+REST-170,Urban Biryani House,Hyderabadi,Mumbai,Bandra,4.3,1219,24
+REST-171,Bistro Biryani House - Rajouri Garden,Hyderabadi,Delhi,Rajouri Garden,4.3,2467,20
+REST-172,Spice Handi - Kothrud,Hyderabadi,Pune,Kothrud,3.9,1698,17
+REST-173,Saffron Bites,Street Food,Chennai,Adyar,3.8,1358,11
+REST-174,Nizam Handi - Park Street,Hyderabadi,Kolkata,Park Street,4.5,255,20
+REST-175,Spice Chaat Corner - Hinjewadi,Street Food,Pune,Hinjewadi,4.3,278,10
+REST-176,Spice Cafe,South Indian,Ahmedabad,Vastrapur,4.3,70,22
+REST-177,Clay Bowl Co. - Jayanagar,Indo-Chinese,Bengaluru,Jayanagar,4.6,282,14
+REST-178,Spice Kitchen,North Indian,Delhi,Dwarka,4.1,314,17
+REST-179,Saffron Flame - Mansarovar,Hyderabadi,Jaipur,Mansarovar,3.7,241,21
+REST-180,Deccan Bowl Co.,Indo-Chinese,Pune,Aundh,3.8,1379,14
