@@ -9,20 +9,29 @@ End-to-end food delivery analytics covering **24,000 FY2025 orders**, **180 rest
 
 ![Swiggy Order Analytics Dashboard](docs/dashboard_preview.png)
 
-> **Data Note:** All datasets in `data/` are synthetic FY2025 demo data generated reproducibly via `scripts/generate_data.py` with realistic lunch/dinner peaks, city-aligned logistics, weekend lift, festive Q4 demand, monsoon delivery drag, and rating sensitivity to delays. They do not represent actual Swiggy transactions or customer records.
+> **Data Note:** All datasets in `data/` are synthetic FY2025 demo data generated reproducibly via `scripts/generate_data.py` (fixed seed `20250126`). Patterns such as lunch/dinner order peaks, weekend lift, Q4 volume growth, monsoon-season delay drag, and rating sensitivity to delays are explicitly modeled in the generator to provide realistic test cases for SQL, DAX, and SLA reporting. They do not represent actual Swiggy transactions or customer records.
 
 ---
 
-## Executive Snapshot (FY2025)
+## Key Highlights & Engineering Focus
+
+- **Star Schema & Data Modeling:** Normalized 4-table model (`orders`, `customers`, `restaurants`, `delivery_partners`) with 100% city-level referential alignment and proper `NULL` handling for cancelled delivery timestamps.
+- **SQL & DAX Engineering:** 10 PostgreSQL/ANSI SQL analytical queries covering KPIs, cohorts, SLA rates, and partner rankings, paired with reusable DAX measures separating **Gross Order Value** from **Net Delivered Revenue**.
+- **Parameterized ETL:** Power Query (M) ingestion pipeline driven by a single `DataFolder` parameter for clean local refreshes.
+- **Executive Dashboard Design:** 2-page light corporate layout (**Overview** and **Delivery & SLA**) implemented both as a Power BI kit and as a zero-dependency interactive HTML dashboard.
+
+---
+
+## Modeled Dataset Snapshot (FY2025)
 
 | Metric | Value | Notes |
 |---|---:|---|
 | **Net Revenue (Delivered)** | **₹9.55M** | Gross ₹10.10M including cancelled orders |
 | **Total Orders** | **24,000** | `22,666` Delivered (`94.44%`) / `1,334` Cancelled (`5.56%`) |
 | **Average Order Value** | **₹421** | Net delivered basket after discounts & delivery fees |
-| **Avg Delivery Time** | **32.1 min** | Peak late rate `55.3%` vs. off-peak `39.3%` |
-| **On-Time SLA (`≤ ETA`)** | **53.2%** | Monsoon months (Jun–Sep) show noticeably higher late rates |
-| **Average Order Rating** | **4.27 ★** | Drops sharply once delivery delay exceeds +10 min |
+| **Avg Delivery Time** | **32.1 min** | Peak (`55.3%`) vs. off-peak (`39.3%`) late rate *(modeled)* |
+| **On-Time SLA (`≤ ETA`)** | **53.2%** | Jun–Sep monsoon drag included in simulation |
+| **Average Order Rating** | **4.27 ★** | `16,316` optional customer ratings (72% response rate) |
 
 ### Delivery Operations & SLA Deep-Dive
 ![Delivery Operations & SLA](docs/delivery_operations.png)
@@ -59,7 +68,7 @@ swiggy-order-analytics-dashboard/
 ├── notebooks/
 │   └── swiggy_eda.ipynb            # Executed Jupyter EDA notebook with inline charts
 ├── powerbi/
-│   ├── measures.dax                # Ready-to-use DAX measures (Net Revenue, SLA, Filter banner)
+│   ├── measures.dax                # Reusable DAX measures (Net Revenue, AOV, SLA, Daily Avg)
 │   ├── power_query.m               # Parameterized Power Query (M) ETL scripts
 │   ├── swiggy_theme.json           # Swiggy light Power BI theme
 │   └── build_guide.md              # Star Schema diagram & 2-page report blueprint
