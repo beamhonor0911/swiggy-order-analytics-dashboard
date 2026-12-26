@@ -1,39 +1,14 @@
-# Power BI Build Guide
+# Power BI Setup
 
-This folder contains the theme, Power Query ETL scripts, DAX measures, and Star Schema specification to build the report natively in **Power BI Desktop**.
+Steps to rebuild the 2-page report in Power BI Desktop using the files in this folder.
 
-## 1. Star Schema
+1. Import `swiggy_theme.json` (**View → Themes → Browse for themes**).
+2. Add a text parameter named `DataFolder` pointing to your local `data\` folder (include the trailing backslash).
+3. Load the 4 queries from `power_query.m` as `Orders`, `Customers`, `Restaurants`, and `DeliveryPartners`.
+4. Add a calendar table (`DimDate = CALENDAR(DATE(2025, 1, 1), DATE(2025, 12, 31))`) and mark it as the Date table.
+5. Wire single-direction many-to-one relationships into `Orders` on `customer_id`, `restaurant_id`, `partner_id`, and `OrderDate → Date`.
+6. Create a blank `_Measures` table and paste the measures from `measures.dax`.
 
-```mermaid
-erDiagram
-    Orders }o--|| Customers : "customer_id (M:1)"
-    Orders }o--|| Restaurants : "restaurant_id (M:1)"
-    Orders }o--|| DeliveryPartners : "partner_id (M:1)"
-    Orders }o--|| DimDate : "OrderDate -> Date (M:1)"
-```
-
-- All relationships: **Many-to-One (`*:1`)**, **Single cross-filter direction** (Dimensions → `Orders`).
-- Create `DimDate` in DAX: `CALENDAR(DATE(2025, 1, 1), DATE(2025, 12, 31))` and mark as the Date table.
-
-## 2. Setup Steps
-1. Open **Power BI Desktop** → **View → Themes → Browse for themes** → choose `powerbi/swiggy_theme.json`.
-2. **Transform data → Manage Parameters → New Parameter**:
-   - Name: `DataFolder` (Text)
-   - Value: `<local path>\swiggy-order-analytics-dashboard\data\`
-3. Paste each section from `powerbi/power_query.m` into blank queries named `Orders`, `Customers`, `Restaurants`, and `DeliveryPartners`.
-4. **Close & Apply**, verify the 4 single-direction relationships, and load a blank `_Measures` table containing `powerbi/measures.dax`.
-
-## 3. Recommended 2-Page Report Layout
-
-### Page 1 — Executive Overview
-- **Slicers:** `Orders[order_status]`, `Orders[DayType]`, `Restaurants[city]`, `Restaurants[cuisine]`, `DimDate[Month]`
-- **KPI Strip:** `[Net Revenue]`, `[Total Orders]`, `[Avg Order Value]`, `[Cancellation Rate %]`, `[On-Time SLA %]`, `[Avg Order Rating]`
-- **Visuals:** Monthly Net Revenue Area Chart, 24h Hourly Demand Line Chart, Net Revenue by Cuisine Bar Chart, Orders by City Bar Chart, Top 8 Dishes Bar Chart, Weekday vs. Weekend Donut Chart
-
-### Page 2 — Delivery Operations & SLA
-- **Visuals:** Delay Distribution Histogram (`Orders[delay_min]` bins), Monthly Late Rate Column Chart, Cancellation Reasons Bar Chart, Top 10 Partners by `[Late Orders]` (tooltip: `[Delivered Orders]`, `[Late Delivery Rate %]`, `[Avg Delay (Min)]`), Membership Tier Summary Table
-
-## 4. Pre-Export Checklist
-- Clear all slicers (or include a **Reset Filters** bookmark button).
-- Confirm `[Active Filter Summary]` displays `All Cities • All Cuisines • All Statuses`.
-- Verify `Weekday + Weekend` orders equals `[Total Orders]` (`24,000`).
+## Pages
+- **Overview:** Top dropdown slicers (`Year`, `City`, `Cuisine`, `Status`), 6 KPI cards (`Net Revenue`, `Total Orders`, `Avg Order Value`, `Cancellation Rate`, `On-Time Delivery`, `Customer Rating`), monthly revenue bar chart, hourly demand area chart, cuisine bar chart, city bar chart, top 8 dishes, and weekday/weekend donut.
+- **Delivery & SLA:** Delay histogram (`delay_min`), monthly late rate column chart, cancellation reasons bar chart, and top 10 partners by `Late Orders` (with `Delivered Orders` and `Avg Delay Min` in tooltips).

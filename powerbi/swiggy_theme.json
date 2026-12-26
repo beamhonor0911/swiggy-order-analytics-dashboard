@@ -1,79 +1,40 @@
 {
-  "name": "Swiggy Dark Slate Theme",
+  "name": "Swiggy Light",
   "dataColors": [
     "#FC8019",
-    "#2DD4BF",
-    "#FFA14D",
-    "#F87171",
-    "#60A5FA",
-    "#F59E0B",
-    "#A78BFA",
-    "#4A5268"
+    "#282C3F",
+    "#1BA672",
+    "#D94452",
+    "#686B78",
+    "#F6AD70",
+    "#9EA4B3",
+    "#C9CDD6"
   ],
-  "background": "#0F1117",
-  "foreground": "#F3F4F6",
+  "background": "#F3F4F6",
+  "foreground": "#282C3F",
   "tableAccent": "#FC8019",
-  "good": "#2DD4BF",
-  "neutral": "#F59E0B",
-  "bad": "#F87171",
+  "good": "#1BA672",
+  "neutral": "#F6AD70",
+  "bad": "#D94452",
   "maximum": "#FC8019",
-  "center": "#FFA14D",
-  "minimum": "#272B38",
+  "center": "#FDE8D7",
+  "minimum": "#ECEEF2",
   "textClasses": {
-    "callout": {
-      "fontSize": 28,
-      "fontFace": "Segoe UI Bold",
-      "color": "#F3F4F6"
-    },
-    "title": {
-      "fontSize": 13,
-      "fontFace": "Segoe UI Semibold",
-      "color": "#F3F4F6"
-    },
-    "header": {
-      "fontSize": 10,
-      "fontFace": "Segoe UI Semibold",
-      "color": "#9CA3AF"
-    },
-    "label": {
-      "fontSize": 9,
-      "fontFace": "Segoe UI",
-      "color": "#D1D5DB"
-    }
+    "callout": { "fontSize": 24, "fontFace": "Segoe UI Bold", "color": "#282C3F" },
+    "title": { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#282C3F" },
+    "header": { "fontSize": 9, "fontFace": "Segoe UI Semibold", "color": "#686B78" },
+    "label": { "fontSize": 8.5, "fontFace": "Segoe UI", "color": "#686B78" }
   },
   "visualStyles": {
     "*": {
       "*": {
-        "background": [
-          {
-            "show": true,
-            "color": { "solid": { "color": "#171A23" } },
-            "transparency": 0
-          }
-        ],
-        "border": [
-          {
-            "show": true,
-            "color": { "solid": { "color": "#272B38" } },
-            "radius": 10
-          }
-        ],
-        "visualHeader": [
-          {
-            "background": { "solid": { "color": "#171A23" } },
-            "foreground": { "solid": { "color": "#9CA3AF" } }
-          }
-        ]
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E1E4EA" } }, "radius": 6 }]
       }
     },
     "page": {
       "*": {
-        "background": [
-          {
-            "color": { "solid": { "color": "#0F1117" } },
-            "transparency": 0
-          }
-        ]
+        "background": [{ "color": { "solid": { "color": "#F3F4F6" } }, "transparency": 0 }]
       }
     }
   }

@@ -1,12 +1,4 @@
-"""Generate static PNG dashboards from data/orders_analytics.csv.
-
-Outputs:
-    docs/dashboard_preview.png    - Executive overview dashboard (2025, 24K orders)
-    docs/delivery_operations.png  - Delivery SLA, cancellations & partner performance
-
-Usage:
-    python scripts/generate_dashboard.py
-"""
+"""Generate clean Power BI-style static PNG reports from data/orders_analytics.csv."""
 
 from __future__ import annotations
 
@@ -22,210 +14,244 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "orders_analytics.csv"
 DOCS_DIR = ROOT / "docs"
 
-BG = "#0F1117"
-CARD = "#171A23"
-BORDER = "#272B38"
+# Swiggy corporate light palette (matching Power BI Desktop defaults)
+CANVAS = "#F3F4F6"
+CARD = "#FFFFFF"
+BORDER = "#E1E4EA"
+SHADOW = "#E7EAF0"
 ORANGE = "#FC8019"
-ORANGE_SOFT = "#FFA14D"
-TEAL = "#2DD4BF"
-BLUE = "#60A5FA"
-AMBER = "#F59E0B"
-RED = "#F87171"
-SLATE = "#4A5268"
-TEXT = "#F3F4F6"
-MUTED = "#9CA3AF"
-DIM = "#6B7280"
+ORANGE_TINT = "#FDE8D7"
+CHARCOAL = "#282C3F"
+SLATE = "#686B78"
+MUTED = "#7E8290"
+GRID = "#ECEEF2"
+GREEN = "#1BA672"
+RED = "#D94452"
+BAR_NEUTRAL = "#C9CDD6"
 
 plt.rcParams.update(
     {
-        "font.family": "DejaVu Sans",
+        "font.family": "Segoe UI",
         "axes.facecolor": CARD,
-        "figure.facecolor": BG,
-        "text.color": TEXT,
-        "axes.labelcolor": MUTED,
-        "xtick.color": MUTED,
-        "ytick.color": TEXT,
+        "figure.facecolor": CANVAS,
+        "text.color": CHARCOAL,
+        "axes.labelcolor": SLATE,
+        "xtick.color": SLATE,
+        "ytick.color": CHARCOAL,
     }
 )
 
 
-def rounded_box(fig: plt.Figure, x: float, y: float, w: float, h: float, fc: str = CARD, ec: str = BORDER, lw: float = 1.0, r: float = 0.011) -> None:
-    patch = patches.FancyBboxPatch(
-        (x, y),
-        w,
-        h,
+def draw_card(fig: plt.Figure, x: float, y: float, w: float, h: float, fc: str = CARD, ec: str = BORDER, lw: float = 0.85, r: float = 0.006, shadow: bool = True, z: int = 1) -> None:
+    if shadow:
+        sh = patches.FancyBboxPatch(
+            (x + 0.0012, y - 0.0022), w, h,
+            boxstyle=f"round,pad=0,rounding_size={r}",
+            facecolor=SHADOW, edgecolor="none",
+            transform=fig.transFigure, zorder=max(0, z - 1),
+        )
+        fig.add_artist(sh)
+    box = patches.FancyBboxPatch(
+        (x, y), w, h,
         boxstyle=f"round,pad=0,rounding_size={r}",
-        facecolor=fc,
-        edgecolor=ec,
-        linewidth=lw,
-        transform=fig.transFigure,
-        clip_on=False,
+        facecolor=fc, edgecolor=ec, linewidth=lw,
+        transform=fig.transFigure, zorder=z,
     )
-    fig.add_artist(patch)
+    fig.add_artist(box)
 
 
-def style_ax(ax: plt.Axes, title: str, subtitle: str = "") -> None:
+def clean_ax(ax: plt.Axes, title: str, right_note: str = "") -> None:
     ax.set_facecolor(CARD)
-    for spine in ax.spines.values():
-        spine.set_edgecolor(BORDER)
-        spine.set_linewidth(0.9)
-    ax.tick_params(length=0)
-    ax.set_title(title, loc="left", fontsize=11.0, fontweight="bold", color=TEXT, pad=19 if subtitle else 10)
-    if subtitle:
-        ax.text(0.0, 1.025, subtitle, transform=ax.transAxes, fontsize=7.6, color=MUTED, va="bottom")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color("#D5D9E2")
+        ax.spines[side].set_linewidth(0.75)
+    ax.tick_params(length=0, pad=5)
+    ax.set_title(title, loc="left", fontsize=10.2, fontweight="bold", color=CHARCOAL, pad=10)
+    if right_note:
+        ax.text(1.0, 1.03, right_note, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6, color=MUTED)
+
+
+def draw_header_bar(fig: plt.Figure, title: str, subtitle: str, active_tab: str) -> None:
+    # Full-width white top bar with thin Swiggy orange left rail
+    fig.add_artist(patches.Rectangle((0, 0.905), 1.0, 0.095, facecolor=CARD, edgecolor="none", transform=fig.transFigure, zorder=2))
+    fig.add_artist(patches.Rectangle((0, 0.905), 1.0, 0.002, facecolor=BORDER, edgecolor="none", transform=fig.transFigure, zorder=3))
+    fig.add_artist(patches.Rectangle((0, 0.905), 0.006, 0.095, facecolor=ORANGE, edgecolor="none", transform=fig.transFigure, zorder=4))
+
+    # Minimal Swiggy pin mark
+    fig.text(0.024, 0.957, "Swiggy", fontsize=16, fontweight="bold", color=ORANGE, va="center", zorder=5)
+    fig.add_artist(patches.Rectangle((0.088, 0.931), 0.0012, 0.050, facecolor="#D5D9E2", edgecolor="none", transform=fig.transFigure, zorder=5))
+    fig.text(0.098, 0.962, title, fontsize=13.5, fontweight="bold", color=CHARCOAL, va="center", zorder=5)
+    fig.text(0.098, 0.934, subtitle, fontsize=8.0, color=MUTED, va="center", zorder=5)
+
+    # Power BI-style dropdown slicers along top right
+    slicers = [("Year", "2025"), ("City", "All"), ("Cuisine", "All"), ("Status", "All")]
+    sx = 0.618
+    for lbl, val in slicers:
+        draw_card(fig, sx, 0.927, 0.086, 0.050, fc="#FAFAFB", ec="#D5D9E2", lw=0.8, r=0.004, shadow=False, z=4)
+        fig.text(sx + 0.008, 0.964, lbl, fontsize=6.4, color=MUTED, va="center", zorder=5)
+        fig.text(sx + 0.008, 0.941, val, fontsize=8.0, fontweight="bold", color=CHARCOAL, va="center", zorder=5)
+        # Small vector chevron (avoids missing Segoe UI triangle glyph)
+        tri = patches.Polygon(
+            [(sx + 0.070, 0.944), (sx + 0.078, 0.944), (sx + 0.074, 0.938)],
+            closed=True, facecolor=SLATE, edgecolor="none", transform=fig.transFigure, zorder=5,
+        )
+        fig.add_artist(tri)
+        sx += 0.092
+
+    # Bottom Power BI page tab strip
+    fig.add_artist(patches.Rectangle((0, 0), 1.0, 0.038, facecolor=CARD, edgecolor="none", transform=fig.transFigure, zorder=2))
+    fig.add_artist(patches.Rectangle((0, 0.038), 1.0, 0.0015, facecolor=BORDER, edgecolor="none", transform=fig.transFigure, zorder=3))
+    tabs = [("Overview", 0.022, 0.076), ("Delivery & SLA", 0.102, 0.102)]
+    for name, tx, tw in tabs:
+        is_active = name == active_tab
+        if is_active:
+            fig.add_artist(patches.Rectangle((tx, 0.002), tw, 0.035, facecolor="#F3F4F6", edgecolor="none", transform=fig.transFigure, zorder=3))
+            fig.add_artist(patches.Rectangle((tx, 0.001), tw, 0.0038, facecolor=ORANGE, edgecolor="none", transform=fig.transFigure, zorder=4))
+        fig.text(tx + tw / 2, 0.019, name, fontsize=7.8, fontweight="bold" if is_active else "normal",
+                 color=CHARCOAL if is_active else MUTED, ha="center", va="center", zorder=5)
+    fig.text(0.978, 0.019, "FY2025 synthetic dataset  •  24,000 orders  •  INR (₹)", fontsize=7.2, color=MUTED, ha="right", va="center", zorder=5)
 
 
 def build_executive_dashboard(df: pd.DataFrame) -> None:
     deliv = df[df["order_status"] == "Delivered"]
     canc = df[df["order_status"] == "Cancelled"]
-    total_orders = len(df)
+    total = len(df)
     net_rev = deliv["order_total_inr"].sum()
+    gross_rev = df["order_total_inr"].sum()
     aov = deliv["order_total_inr"].mean()
-    cancel_rate = len(canc) / total_orders * 100
-    on_time_rate = (deliv["delay_min"] <= 0).mean() * 100
+    cancel_pct = len(canc) / total * 100
+    on_time_pct = (deliv["delay_min"] <= 0).mean() * 100
     avg_rating = deliv["order_rating"].mean()
 
-    fig = plt.figure(figsize=(16, 9.8), dpi=180, facecolor=BG)
+    fig = plt.figure(figsize=(16, 9.2), dpi=165, facecolor=CANVAS)
+    draw_header_bar(fig, "Order & Revenue Overview", "Jan – Dec 2025  •  180 restaurants across 10 cities", "Overview")
 
-    # Header
-    rounded_box(fig, 0.025, 0.895, 0.95, 0.082, fc="#181B25", ec=BORDER, lw=1.1, r=0.012)
-    rounded_box(fig, 0.04, 0.913, 0.030, 0.046, fc=ORANGE, ec=ORANGE, lw=0, r=0.008)
-    fig.text(0.055, 0.936, "S", fontsize=20, fontweight="bold", color="#FFFFFF", ha="center", va="center")
-    fig.text(0.082, 0.946, "Swiggy Order Analytics Dashboard", fontsize=19, fontweight="bold", color=TEXT, va="center")
-    fig.text(
-        0.082,
-        0.916,
-        "Full-Year 2025 Performance  •  24,000 Orders  •  180 Restaurants  •  10 Indian Cities  •  Currency: INR (₹)",
-        fontsize=9.2,
-        color=MUTED,
-        va="center",
-    )
-    rounded_box(fig, 0.785, 0.920, 0.172, 0.034, fc="#162825", ec="#245C54", lw=0.9, r=0.010)
-    fig.text(0.871, 0.937, "SYNTHETIC DEMO DATA • FY2025", fontsize=7.6, fontweight="bold", color=TEAL, ha="center", va="center")
-
-    # KPI Row
+    # KPI Cards
     kpis = [
-        ("NET REVENUE (DELIVERED)", f"₹{net_rev / 1e6:.2f}M", f"Gross ₹{df['order_total_inr'].sum()/1e6:.2f}M incl. cancelled", ORANGE),
-        ("TOTAL ORDERS", f"{total_orders:,}", f"{len(deliv):,} delivered ({len(deliv)/total_orders*100:.1f}%)", TEXT),
-        ("AVG ORDER VALUE", f"₹{aov:.0f}", "Net total after discounts + fees", TEAL),
-        ("CANCELLATION RATE", f"{cancel_rate:.2f}%", f"{len(canc):,} cancelled orders", RED),
-        ("ON-TIME SLA (≤ETA)", f"{on_time_rate:.1f}%", f"Avg delivery {deliv['actual_delivery_min'].mean():.1f} min", BLUE),
-        ("AVG ORDER RATING", f"{avg_rating:.2f} ★", f"{int(deliv['order_rating'].notna().sum()):,} customer ratings", AMBER),
+        ("Net Revenue", f"₹{net_rev / 1e6:.2f}M", f"Gross ₹{gross_rev / 1e6:.2f}M incl. cancelled", CHARCOAL),
+        ("Total Orders", f"{total:,}", f"{len(deliv):,} delivered ({len(deliv)/total*100:.1f}%)", CHARCOAL),
+        ("Avg Order Value", f"₹{aov:.0f}", "Delivered net basket", CHARCOAL),
+        ("Cancellation Rate", f"{cancel_pct:.2f}%", f"{len(canc):,} cancelled orders", RED),
+        ("On-Time Delivery", f"{on_time_pct:.1f}%", f"Avg {deliv['actual_delivery_min'].mean():.1f} min actual", CHARCOAL),
+        ("Customer Rating", f"{avg_rating:.2f} / 5", f"{int(deliv['order_rating'].notna().sum()):,} ratings submitted", GREEN),
     ]
+    gap = 0.011
+    cw = (0.956 - gap * 5) / 6
+    for i, (lbl, val, sub, val_col) in enumerate(kpis):
+        x0 = 0.022 + i * (cw + gap)
+        draw_card(fig, x0, 0.774, cw, 0.110, r=0.005)
+        fig.text(x0 + 0.014, 0.858, lbl, fontsize=8.0, color=SLATE, va="center", zorder=3)
+        fig.text(x0 + 0.014, 0.822, val, fontsize=18.5, fontweight="bold", color=val_col, va="center", zorder=3)
+        fig.text(x0 + 0.014, 0.790, sub, fontsize=7.0, color=MUTED, va="center", zorder=3)
 
-    gap = 0.012
-    cw = (0.95 - gap * 5) / 6
-    for i, (lbl, val, sub, accent) in enumerate(kpis):
-        x0 = 0.025 + i * (cw + gap)
-        rounded_box(fig, x0, 0.778, cw, 0.098, fc=CARD, ec=BORDER, lw=0.9, r=0.010)
-        fig.add_artist(patches.Rectangle((x0 + 0.012, 0.873), cw - 0.024, 0.003, facecolor=accent, edgecolor="none", transform=fig.transFigure))
-        fig.text(x0 + cw / 2, 0.852, lbl, fontsize=6.9, fontweight="bold", color=MUTED, ha="center", va="center")
-        fig.text(x0 + cw / 2, 0.819, val, fontsize=18.2, fontweight="bold", color=accent if accent != TEXT else TEXT, ha="center", va="center")
-        fig.text(x0 + cw / 2, 0.793, sub, fontsize=6.9, color=DIM, ha="center", va="center")
+    # Background white card containers for the 2x3 visual grid
+    top_cards = [(0.022, 0.422, 0.340, 0.332), (0.373, 0.422, 0.305, 0.332), (0.689, 0.422, 0.289, 0.332)]
+    bot_cards = [(0.022, 0.060, 0.305, 0.342), (0.338, 0.060, 0.340, 0.342), (0.689, 0.060, 0.289, 0.342)]
+    for x, y, w, h in top_cards + bot_cards:
+        draw_card(fig, x, y, w, h, r=0.005)
 
-    gs = gridspec.GridSpec(2, 3, left=0.070, right=0.972, top=0.722, bottom=0.085, wspace=0.36, hspace=0.45)
-
-    # 1. Monthly Net Revenue Trend
-    ax1 = fig.add_subplot(gs[0, 0])
-    monthly = deliv.groupby("order_month").agg(rev=("order_total_inr", "sum"), orders=("order_id", "count"))
+    # 1. Monthly Net Revenue (bar + slight line feel typical of Power BI)
+    ax1 = fig.add_axes([0.056, 0.466, 0.290, 0.242], zorder=3)
+    m_rev = deliv.groupby("order_month")["order_total_inr"].sum().reindex(range(1, 13)) / 1e5
     m_labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    xs = np.arange(1, 13)
-    y_m = monthly["rev"].reindex(xs).to_numpy() / 1e5
-    ax1.fill_between(xs, y_m, color=ORANGE, alpha=0.16)
-    ax1.plot(xs, y_m, color=ORANGE, linewidth=2.2, marker="o", markersize=4.5)
-    peak_m = int(np.argmax(y_m)) + 1
-    ax1.annotate(
-        f"Peak ₹{y_m.max():.1f}L",
-        xy=(peak_m, y_m.max()),
-        xytext=(peak_m - 2.3, y_m.max() + 0.55),
-        fontsize=7.0,
-        color=ORANGE_SOFT,
-        fontweight="bold",
-        arrowprops={"arrowstyle": "->", "color": ORANGE_SOFT, "lw": 0.9},
-    )
-    ax1.set_xticks(xs, m_labels, fontsize=7.0)
-    ax1.set_ylim(min(y_m) * 0.78, y_m.max() * 1.18)
+    bar_c = [ORANGE if v == m_rev.max() else "#F6AD70" if m in (10, 11, 12) else BAR_NEUTRAL for m, v in zip(m_rev.index, m_rev.values)]
+    bars = ax1.bar(m_labels, m_rev.values, color=bar_c, width=0.64, zorder=3)
+    ax1.axhline(m_rev.mean(), color=SLATE, linestyle="--", linewidth=0.9, zorder=4)
+    peak_i = int(np.argmax(m_rev.values))
+    ax1.text(peak_i, m_rev.values[peak_i] + 0.14, f"₹{m_rev.values[peak_i]:.1f}L", fontsize=6.7, fontweight="bold", color=ORANGE, ha="center")
+    ax1.set_ylim(0, m_rev.max() * 1.20)
+    ax1.grid(axis="y", color=GRID, linewidth=0.7, zorder=0)
+    ax1.tick_params(axis="x", labelsize=7.0)
     ax1.tick_params(axis="y", labelsize=7.0)
-    ax1.grid(axis="y", color=BORDER, linewidth=0.5, alpha=0.6)
-    style_ax(ax1, "Monthly Net Revenue (INR Lakhs)", "Festive Q4 lift & steady Jul–Aug monsoon orders")
+    ax1.spines["left"].set_visible(False)
+    clean_ax(ax1, "Net Revenue by Month", f"INR Lakhs  •  Avg ₹{m_rev.mean():.1f}L")
 
-    # 2. Hourly Order Demand Curve (Real Lunch & Dinner Peaks)
-    ax2 = fig.add_subplot(gs[0, 1])
+    # 2. Orders by Hour
+    ax2 = fig.add_axes([0.404, 0.466, 0.256, 0.242], zorder=3)
     hourly = df.groupby("order_hour")["order_id"].count().reindex(range(24), fill_value=0)
-    ax2.fill_between(hourly.index, hourly.values, color=TEAL, alpha=0.14)
-    ax2.plot(hourly.index, hourly.values, color=TEAL, linewidth=2.2, marker="o", markersize=3.5)
-    ax2.annotate("Lunch\n(13h)", xy=(13, hourly.loc[13]), xytext=(9.2, hourly.loc[13] + 150), fontsize=6.8, color=TEXT, ha="center", arrowprops={"arrowstyle": "->", "color": TEAL, "lw": 0.8})
-    ax2.annotate("Dinner\n(20h)", xy=(20, hourly.loc[20]), xytext=(20.2, hourly.loc[20] + 240), fontsize=6.8, color=TEXT, ha="center", arrowprops={"arrowstyle": "->", "color": TEAL, "lw": 0.8})
-    ax2.set_xticks(range(0, 24, 4), [f"{h:02d}h" for h in range(0, 24, 4)], fontsize=7.0)
-    ax2.set_ylim(0, hourly.max() * 1.24)
-    ax2.tick_params(axis="y", labelsize=7.0)
-    ax2.grid(axis="y", color=BORDER, linewidth=0.5, alpha=0.6)
-    style_ax(ax2, "Hourly Order Demand (24h)", "Strong lunch (12–14h) and dinner (19–21h) peaks")
+    ax2.fill_between(hourly.index, hourly.values, color=ORANGE_TINT, alpha=0.85, zorder=2)
+    ax2.plot(hourly.index, hourly.values, color=ORANGE, linewidth=2.0, zorder=3)
+    ax2.scatter([13, 20], [hourly.loc[13], hourly.loc[20]], color=CHARCOAL, s=24, zorder=4)
+    ax2.text(13, hourly.loc[13] + 130, f"{hourly.loc[13]:,}\n(1 PM)", fontsize=6.5, color=CHARCOAL, ha="center", va="bottom")
+    ax2.text(20, hourly.loc[20] + 120, f"{hourly.loc[20]:,}\n(8 PM)", fontsize=6.5, color=CHARCOAL, ha="center", va="bottom")
+    ax2.set_xticks(range(0, 24, 4), ["12 AM", "4 AM", "8 AM", "12 PM", "4 PM", "8 PM"], fontsize=6.6)
+    ax2.set_ylim(0, hourly.max() * 1.28)
+    ax2.tick_params(axis="y", labelsize=6.9)
+    ax2.grid(axis="y", color=GRID, linewidth=0.7, zorder=0)
+    ax2.spines["left"].set_visible(False)
+    clean_ax(ax2, "Orders by Hour of Day", "Peak: 1 PM & 8 PM")
 
     # 3. Revenue by Cuisine
-    ax3 = fig.add_subplot(gs[0, 2])
+    ax3 = fig.add_axes([0.768, 0.466, 0.192, 0.242], zorder=3)
     cuis = deliv.groupby("cuisine")["order_total_inr"].sum().sort_values(ascending=True) / 1e6
-    cols3 = [ORANGE if i == len(cuis) - 1 else ORANGE_SOFT if i >= len(cuis) - 3 else SLATE for i in range(len(cuis))]
-    ax3.barh(cuis.index, cuis.values, color=cols3, height=0.62)
+    cols3 = [ORANGE if i == len(cuis) - 1 else CHARCOAL if i >= len(cuis) - 2 else "#9EA4B3" for i in range(len(cuis))]
+    ax3.barh(cuis.index, cuis.values, color=cols3, height=0.58, zorder=3)
     for i, v in enumerate(cuis.values):
-        ax3.text(v + 0.04, i, f"₹{v:.2f}M", va="center", fontsize=7.2, color=TEXT)
-    ax3.set_xlim(0, cuis.max() * 1.28)
+        ax3.text(v + 0.06, i, f"₹{v:.2f}M", va="center", fontsize=7.0, color=CHARCOAL)
+    ax3.set_xlim(0, cuis.max() * 1.32)
     ax3.set_xticks([])
-    ax3.tick_params(axis="y", labelsize=7.5)
-    style_ax(ax3, "Net Revenue by Cuisine", "Delivered order totals across 6 cuisine categories")
+    ax3.spines["bottom"].set_visible(False)
+    ax3.tick_params(axis="y", labelsize=7.4)
+    clean_ax(ax3, "Net Revenue by Cuisine", "Delivered")
 
-    # 4. Orders by City (All 10)
-    ax4 = fig.add_subplot(gs[1, 0])
+    # 4. Orders by City
+    ax4 = fig.add_axes([0.082, 0.095, 0.226, 0.258], zorder=3)
     city = df.groupby("city")["order_id"].count().sort_values(ascending=True)
-    cols4 = [ORANGE if i == len(city) - 1 else ORANGE_SOFT if i >= len(city) - 3 else SLATE for i in range(len(city))]
-    ax4.barh(city.index, city.values, color=cols4, height=0.66)
+    cols4 = [ORANGE if i == len(city) - 1 else "#5A5E70" if i >= len(city) - 3 else BAR_NEUTRAL for i in range(len(city))]
+    ax4.barh(city.index, city.values, color=cols4, height=0.64, zorder=3)
     for i, v in enumerate(city.values):
-        ax4.text(v + 60, i, f"{v:,} ({v/total_orders*100:.1f}%)", va="center", fontsize=6.8, color=TEXT)
-    ax4.set_xlim(0, city.max() * 1.36)
+        ax4.text(v + 65, i, f"{v:,}", va="center", fontsize=6.9, color=CHARCOAL)
+    ax4.set_xlim(0, city.max() * 1.24)
     ax4.set_xticks([])
+    ax4.spines["bottom"].set_visible(False)
     ax4.tick_params(axis="y", labelsize=7.4)
-    style_ax(ax4, "Orders by City (All 10)", "Matched customer, restaurant & partner geography")
+    clean_ax(ax4, "Orders by City", "All 10 markets")
 
-    # 5. Top 8 Dishes by Order Count
-    ax5 = fig.add_subplot(gs[1, 1])
+    # 5. Top 8 Dishes
+    ax5 = fig.add_axes([0.440, 0.095, 0.218, 0.258], zorder=3)
     dishes = df.groupby("dish_name")["order_id"].count().sort_values(ascending=False).head(8).sort_values(ascending=True)
-    short_d = [d.replace("Boneless Chicken ", "Boneless Ch. ").replace("Hyderabadi Dum ", "Hyd. Dum ").replace("Malabar Parotta ", "Malabar ").replace("Mumbai Vada Pav (2 pcs)", "Vada Pav (2 pcs)") for d in dishes.index]
-    cols5 = [TEAL if i >= len(dishes) - 3 else SLATE for i in range(len(dishes))]
-    ax5.barh(short_d, dishes.values, color=cols5, height=0.64)
+    short_d = [
+        d.replace("Boneless Chicken ", "Boneless Ch. ")
+         .replace("Hyderabadi Dum ", "Hyd. Dum ")
+         .replace("Malabar Parotta ", "Malabar ")
+         .replace("Mumbai Vada Pav (2 pcs)", "Vada Pav (2 pcs)")
+        for d in dishes.index
+    ]
+    cols5 = [ORANGE if i >= len(dishes) - 3 else "#8E94A4" for i in range(len(dishes))]
+    ax5.barh(short_d, dishes.values, color=cols5, height=0.60, zorder=3)
     for i, v in enumerate(dishes.values):
-        ax5.text(v + 25, i, f"{v:,}", va="center", fontsize=7.0, color=TEXT)
-    ax5.set_xlim(0, dishes.max() * 1.22)
+        ax5.text(v + 30, i, f"{v:,}", va="center", fontsize=6.9, color=CHARCOAL)
+    ax5.set_xlim(0, dishes.max() * 1.24)
     ax5.set_xticks([])
-    ax5.tick_params(axis="y", labelsize=6.9)
-    style_ax(ax5, "Top 8 Dishes by Order Volume", "Order frequency across 20 menu items")
+    ax5.spines["bottom"].set_visible(False)
+    ax5.tick_params(axis="y", labelsize=7.0)
+    clean_ax(ax5, "Top 8 Dishes by Orders", "Of 20 items")
 
-    # 6. Weekday vs Weekend & Payment Split (Donut + Payments inline)
-    ax6 = fig.add_subplot(gs[1, 2])
+    # 6. Weekday vs Weekend Donut + Legend
+    ax6 = fig.add_axes([0.704, 0.125, 0.258, 0.215], zorder=3)
     wd = int((df["day_type"] == "Weekday").sum())
     we = int((df["day_type"] == "Weekend").sum())
     wd_days = df.loc[df["day_type"] == "Weekday", "order_date"].nunique()
     we_days = df.loc[df["day_type"] == "Weekend", "order_date"].nunique()
     ax6.pie(
-        [wd, we],
-        startangle=90,
-        counterclock=False,
-        colors=[ORANGE, TEAL],
-        wedgeprops={"width": 0.36, "edgecolor": CARD, "linewidth": 2.4},
-        radius=0.88,
+        [wd, we], startangle=90, counterclock=False,
+        colors=[CHARCOAL, ORANGE],
+        wedgeprops={"width": 0.34, "edgecolor": CARD, "linewidth": 2.0},
+        radius=0.92,
     )
-    ax6.text(0, 0.05, f"{we/we_days/(wd/wd_days):.2f}x", ha="center", va="center", fontsize=14.5, fontweight="bold", color=TEAL)
-    ax6.text(0, -0.15, "WEEKEND LIFT", ha="center", va="center", fontsize=6.0, fontweight="bold", color=MUTED)
-    ax6.text(-0.98, -1.08, f"● Weekday  {wd:,} ({wd/total_orders*100:.1f}%)  •  {wd/wd_days:.1f}/day", fontsize=7.1, color=ORANGE, fontweight="bold", ha="left", va="center")
-    ax6.text(-0.98, -1.26, f"● Weekend  {we:,} ({we/total_orders*100:.1f}%)  •  {we/we_days:.1f}/day", fontsize=7.1, color=TEAL, fontweight="bold", ha="left", va="center")
-    ax6.set_ylim(-1.38, 1.00)
+    ax6.text(0, 0.06, f"{total:,}", ha="center", va="center", fontsize=12.5, fontweight="bold", color=CHARCOAL)
+    ax6.text(0, -0.16, "orders", ha="center", va="center", fontsize=7.0, color=MUTED)
     ax6.set_aspect("equal")
-    style_ax(ax6, "Weekday vs. Weekend Demand", "Daily order intensity comparison (Sat–Sun vs Mon–Fri)")
-
-    fig.text(0.025, 0.022, "Built from data/orders_analytics.csv  •  Synthetic FY2025 demo dataset generated via scripts/generate_data.py", fontsize=7.6, color=DIM)
-    fig.text(0.975, 0.022, "swiggy-order-analytics-dashboard", fontsize=7.6, color=MUTED, ha="right", fontweight="bold")
+    ax6.set_axis_off()
+    fig.text(0.706, 0.373, "Weekday vs. Weekend", fontsize=10.2, fontweight="bold", color=CHARCOAL, va="center", zorder=5)
+    fig.text(0.962, 0.373, f"{we/we_days/(wd/wd_days):.2f}× daily lift", fontsize=7.6, color=MUTED, ha="right", va="center", zorder=5)
+    fig.text(0.716, 0.106, f"■  Weekday  {wd:,} ({wd/total*100:.1f}%)  •  {wd/wd_days:.0f}/day", fontsize=7.1, color=CHARCOAL, zorder=5)
+    fig.text(0.716, 0.081, f"■  Weekend  {we:,} ({we/total*100:.1f}%)  •  {we/we_days:.0f}/day", fontsize=7.1, color=ORANGE, zorder=5)
 
     out = DOCS_DIR / "dashboard_preview.png"
-    fig.savefig(out, dpi=180, facecolor=BG)
+    fig.savefig(out, dpi=165, facecolor=CANVAS)
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size / 1e3:.1f} KB)")
 
@@ -234,49 +260,57 @@ def build_operations_dashboard(df: pd.DataFrame) -> None:
     deliv = df[df["order_status"] == "Delivered"].copy()
     canc = df[df["order_status"] == "Cancelled"].copy()
 
-    fig = plt.figure(figsize=(15.5, 9.0), dpi=170, facecolor=BG)
-    fig.text(0.035, 0.948, "Delivery Operations, SLA & Cancellation Analysis (FY2025)", fontsize=17.5, fontweight="bold", color=TEXT)
-    fig.text(0.035, 0.916, "Actual vs. expected delivery times, peak & monsoon impacts, cancellation drivers, and partner delay leaderboard", fontsize=9.2, color=MUTED)
+    fig = plt.figure(figsize=(16, 9.2), dpi=165, facecolor=CANVAS)
+    draw_header_bar(fig, "Delivery Operations & SLA", "Actual vs. expected delivery times, cancellations, and partner performance", "Delivery & SLA")
 
-    gs = gridspec.GridSpec(2, 2, left=0.128, right=0.962, top=0.840, bottom=0.100, wspace=0.33, hspace=0.45)
+    # 4 white cards
+    coords = [(0.022, 0.482, 0.470, 0.400), (0.506, 0.482, 0.472, 0.400), (0.022, 0.062, 0.470, 0.402), (0.506, 0.062, 0.472, 0.402)]
+    for x, y, w, h in coords:
+        draw_card(fig, x, y, w, h, r=0.005)
 
-    # A. Delay Distribution
-    ax1 = fig.add_subplot(gs[0, 0])
+    # A. Delay Histogram
+    ax1 = fig.add_axes([0.062, 0.538, 0.406, 0.296], zorder=3)
     vals = deliv["delay_min"].clip(-25, 40)
-    ax1.hist(vals, bins=32, color=BLUE, alpha=0.82, edgecolor=BG, linewidth=0.5)
-    ax1.axvline(0, color=TEAL, linestyle="--", linewidth=1.8, label="On-time threshold (0 min)")
-    ax1.axvline(deliv["delay_min"].mean(), color=ORANGE, linestyle=":", linewidth=1.8, label=f"Mean: {deliv['delay_min'].mean():+.1f} min")
-    ax1.set_xlabel("Delivery Delay (Actual − Expected, minutes)", fontsize=8.0)
-    ax1.set_ylabel("Delivered Orders", fontsize=8.0)
-    ax1.legend(loc="upper right", frameon=False, fontsize=7.6, labelcolor=TEXT)
-    style_ax(ax1, "A. Delivery Delay Distribution", f"{(deliv['delay_min']<=0).mean()*100:.1f}% delivered on time or early")
+    ax1.hist(vals, bins=30, color="#6B7280", alpha=0.82, edgecolor=CARD, linewidth=0.5, zorder=3)
+    ax1.axvline(0, color=GREEN, linestyle="--", linewidth=1.6, label="ETA (0 min)", zorder=4)
+    ax1.axvline(deliv["delay_min"].mean(), color=ORANGE, linestyle="-", linewidth=1.5, label=f"Mean ({deliv['delay_min'].mean():+.1f} min)", zorder=4)
+    ax1.set_xlabel("Minutes vs. Expected ETA", fontsize=7.8)
+    ax1.set_ylabel("Orders", fontsize=7.8)
+    ax1.tick_params(labelsize=7.2)
+    ax1.grid(axis="y", color=GRID, linewidth=0.7, zorder=0)
+    ax1.spines["left"].set_visible(False)
+    ax1.legend(loc="upper right", frameon=False, fontsize=7.4)
+    clean_ax(ax1, "Delivery Delay Distribution", f"{(deliv['delay_min']<=0).mean()*100:.1f}% on time")
 
-    # B. Late Rate by Month & Monsoon
-    ax2 = fig.add_subplot(gs[0, 1])
+    # B. Monthly Late Rate
+    ax2 = fig.add_axes([0.546, 0.538, 0.410, 0.296], zorder=3)
     m_late = deliv.groupby("order_month")["is_delayed"].mean() * 100
     m_labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    bar_cols = [RED if m in (6, 7, 8, 9) else TEAL for m in m_late.index]
-    bars = ax2.bar(m_labels, m_late.values, color=bar_cols, width=0.60)
+    colors = [RED if m in (6, 7, 8, 9) else "#9EA4B3" for m in m_late.index]
+    bars = ax2.bar(m_labels, m_late.values, color=colors, width=0.60, zorder=3)
     for b, v in zip(bars, m_late.values):
-        ax2.text(b.get_x() + b.get_width() / 2, v + 0.8, f"{v:.0f}%", ha="center", va="bottom", fontsize=6.8, color=TEXT)
+        ax2.text(b.get_x() + b.get_width() / 2, v + 0.9, f"{v:.0f}%", ha="center", va="bottom", fontsize=6.9, color=CHARCOAL)
     ax2.set_ylim(0, m_late.max() * 1.24)
-    ax2.set_ylabel("Late Delivery Rate (%)", fontsize=8.0)
-    ax2.tick_params(axis="x", labelsize=7.2)
-    style_ax(ax2, "B. Monthly Late Rate (>ETA)", "Red bars mark monsoon season (Jun–Sep)")
+    ax2.set_ylabel("Late Rate (%)", fontsize=7.8)
+    ax2.tick_params(labelsize=7.2)
+    ax2.grid(axis="y", color=GRID, linewidth=0.7, zorder=0)
+    ax2.spines["left"].set_visible(False)
+    clean_ax(ax2, "Monthly Late Rate (>ETA)", "Red = monsoon (Jun–Sep)")
 
     # C. Cancellation Reasons
-    ax3 = fig.add_subplot(gs[1, 0])
+    ax3 = fig.add_axes([0.155, 0.114, 0.312, 0.300], zorder=3)
     reasons = canc["cancel_reason"].value_counts().sort_values(ascending=True)
-    ax3.barh(reasons.index, reasons.values, color=RED, alpha=0.88, height=0.58)
+    ax3.barh(reasons.index, reasons.values, color=RED, height=0.56, zorder=3)
     for i, v in enumerate(reasons.values):
-        ax3.text(v + 8, i, f"{v:,} ({v/len(canc)*100:.1f}%)", va="center", fontsize=7.4, color=TEXT)
-    ax3.set_xlim(0, reasons.max() * 1.32)
+        ax3.text(v + 8, i, f"{v:,} ({v/len(canc)*100:.1f}%)", va="center", fontsize=7.2, color=CHARCOAL)
+    ax3.set_xlim(0, reasons.max() * 1.34)
     ax3.set_xticks([])
+    ax3.spines["bottom"].set_visible(False)
     ax3.tick_params(axis="y", labelsize=7.8)
-    style_ax(ax3, "C. Cancellation Drivers", f"{len(canc):,} cancelled orders ({len(canc)/len(df)*100:.2f}% overall; delivery_time = NULL)")
+    clean_ax(ax3, "Cancellation Reasons", f"{len(canc):,} cancelled ({len(canc)/len(df)*100:.2f}%)")
 
-    # D. Top 10 Partners by Delayed Orders
-    ax4 = fig.add_subplot(gs[1, 1])
+    # D. Top 10 Partners by Late Count
+    ax4 = fig.add_axes([0.642, 0.114, 0.314, 0.300], zorder=3)
     pt = (
         deliv.groupby(["partner_id", "partner_name"])
         .agg(total=("order_id", "count"), late=("is_delayed", "sum"), avg_delay=("delay_min", "mean"))
@@ -286,20 +320,18 @@ def build_operations_dashboard(df: pd.DataFrame) -> None:
         .sort_values(["late", "avg_delay"], ascending=[True, True])
     )
     labels_p = [f"{r.partner_name} ({r.partner_id})" for r in pt.itertuples(index=False)]
-    cols_p = [RED if i >= 7 else ORANGE_SOFT for i in range(len(pt))]
-    ax4.barh(labels_p, pt["late"], color=cols_p, height=0.64)
+    cols_p = [RED if i >= 7 else ORANGE for i in range(len(pt))]
+    ax4.barh(labels_p, pt["late"], color=cols_p, height=0.62, zorder=3)
     for i, r in enumerate(pt.itertuples(index=False)):
-        ax4.text(r.late + 0.5, i, f"{int(r.late)}/{int(r.total)} ({r.late/r.total*100:.0f}%)", va="center", fontsize=6.9, color=TEXT)
+        ax4.text(r.late + 0.6, i, f"{int(r.late)}/{int(r.total)} ({r.late/r.total*100:.0f}%)", va="center", fontsize=6.8, color=CHARCOAL)
     ax4.set_xlim(0, pt["late"].max() * 1.30)
     ax4.set_xticks([])
+    ax4.spines["bottom"].set_visible(False)
     ax4.tick_params(axis="y", labelsize=7.1)
-    style_ax(ax4, "D. Top 10 Partners by Late Deliveries", "Exact count of orders exceeding expected delivery time")
-
-    fig.text(0.035, 0.024, "Built from data/orders_analytics.csv  •  Synthetic FY2025 demo dataset", fontsize=7.6, color=DIM)
-    fig.text(0.962, 0.024, "swiggy-order-analytics-dashboard", fontsize=7.6, color=MUTED, ha="right", fontweight="bold")
+    clean_ax(ax4, "Top 10 Partners by Late Orders", "Late / Delivered")
 
     out = DOCS_DIR / "delivery_operations.png"
-    fig.savefig(out, dpi=170, facecolor=BG)
+    fig.savefig(out, dpi=165, facecolor=CANVAS)
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size / 1e3:.1f} KB)")
 

@@ -61,7 +61,7 @@ swiggy-order-analytics-dashboard/
 ├── powerbi/
 │   ├── measures.dax                # Ready-to-use DAX measures (Net Revenue, SLA, Filter banner)
 │   ├── power_query.m               # Parameterized Power Query (M) ETL scripts
-│   ├── swiggy_theme.json           # Dark slate + Swiggy orange Power BI theme
+│   ├── swiggy_theme.json           # Swiggy light Power BI theme
 │   └── build_guide.md              # Star Schema diagram & 2-page report blueprint
 ├── scripts/
 │   ├── generate_data.py            # Reproducible FY2025 dataset & JS payload generator
